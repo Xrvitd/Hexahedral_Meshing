@@ -1,14 +1,20 @@
-# Every Convex Bicuboid Admits a Geometric Hex Mesh
+# TOPP 27 · A proof for convex bicuboids
 
-[Paper (PDF)](HexahedronMeshProofPaper.pdf) · [中文说明](README.zh-CN.md) · [Construction guide](docs/construction.md) · [Lean theorem](lean/statement/BoundaryInput.lean#L442) · [Proof replay](lean/README.md)
+[Project website](https://hexahedralmesh.com) · [Paper (PDF)](Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf) · [中文说明](README.zh-CN.md) · [Lean theorem](lean/statement/BoundaryInput.lean#L442) · [Construction guide](docs/construction.md) · [BibTeX](#citation)
 
-Code and formal proof for the [manuscript](HexahedronMeshProofPaper.pdf) by **Hongyang Lin** and **Rui Xu**. [Citation metadata](CITATION.cff)
+**We prove the convex bicuboid case of [TOPP 27, Hexahedral Meshing](https://topp.openproblem.net/p27).** Every convex bicuboid can be partitioned into at most **496 convex hexahedra** with planar faces. All ten boundary quadrilaterals remain intact.
 
-**Can ten prescribed quadrilaterals enclose a mesh of convex hexahedra without splitting a single boundary face?** For a convex bicuboid, the answer is yes. This repository contains an exact Python construction and a Lean 4 proof that **at most 496 cells** suffice.
+[Every Convex Bicuboid Admits a Geometric Hex Mesh](Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf) by **Hongyang Lin** and **Rui Xu**. This repository includes the [Lean 4 proof](lean/README.md) of Theorem 3.1 and an [exact Python construction](bicuboid/api.py).
 
 ![A bicuboid with a nonplanar waist, a saddle spanning the waist, and a planar cut through the hexahedral mesh](docs/waist.png)
 
 A bicuboid has the boundary connectivity of two cubes glued along a face. When its four waist vertices move out of plane, the obvious two-cell mesh breaks down. The saddle in the middle illustrates the obstruction. Every face in the final mesh is planar. At right, the plane `x − 2y + z = 1` cuts 176 cells in the [expanded example](examples/expanded.hex.gz), which uses the same boundary as the default example and a different interior placement.
+
+## How this fits into TOPP 27
+
+[The Open Problems Project, Problem 27](https://topp.openproblem.net/p27) asks whether every simply connected polyhedron with an even number of boundary quads can be filled with hexahedra that respect those quads. The planar-face version remains open in general.
+
+Why focus on ten faces? In the [reduction by Bern, Eppstein and Erickson](https://arxiv.org/pdf/cs/0108020#page=10), removing a warped interface between two neighboring pieces leaves five planar quads on each side. Their Open Problem 2 asks whether every such warped bicuboid admits a geometric mesh. Our theorem answers this question for **convex bicuboids**, including those with a nonplanar waist. Extending this approach to all three-balls still requires a boundary-preserving reduction that guarantees convexity of the resulting pieces.
 
 ## Try it
 
@@ -79,10 +85,24 @@ The [construction guide](docs/construction.md) follows one mesh from the ten fac
 
 ## Scope and numerical use
 
-Theorem 3.1 covers convex solids with the specified bicuboid boundary. The general question for quadrangulated three-balls remains outside its scope. The bound of 496 comes with no claim of minimality or uniform shape quality. The Lean theorem proves the real-coordinate construction. The Python implementation is tested separately, including a second coordinate calculation and exact intersection checks.
+The bound of 496 comes with no claim of minimality or uniform shape quality. The Lean theorem proves the real-coordinate construction. The Python implementation is tested separately, including a second coordinate calculation and exact intersection checks.
 
 **Keep the rational coordinates for verification.** The default construction can produce very thin cells. In the paired precision experiment, rounding the adaptive outputs to binary64 produced at least one nonpositive corner determinant in 18 of 68 meshes. Positive corners alone cannot certify a complete cell. Revalidate any converted mesh before numerical use.
 
 ## License
 
 The Python code, Lean proofs and verification scripts are released under the [MIT License](LICENSE). The manuscript and its figures are excluded from this software license. Lean, Mathlib and other external dependencies retain their own licenses.
+
+## Citation
+
+If you use the construction or the formal proof, please cite the [manuscript](Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf). A machine-readable entry is available in [CITATION.cff](CITATION.cff).
+
+```bibtex
+@unpublished{lin2026bicuboid,
+  author = {Lin, Hongyang and Xu, Rui},
+  title  = {{Every Convex Bicuboid Admits a Geometric Hex Mesh}},
+  year   = {2026},
+  note   = {Manuscript},
+  url    = {https://hexahedralmesh.com}
+}
+```

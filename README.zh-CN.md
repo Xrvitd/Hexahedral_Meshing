@@ -1,14 +1,20 @@
-# 凸双立方十面体的六面体化
+# TOPP 27 · 凸双立方十面体情形的证明
 
-[论文 PDF](HexahedronMeshProofPaper.pdf) · [English](README.md) · [构造与代码对照](docs/construction.md) · [Lean 主定理](lean/statement/BoundaryInput.lean#L442) · [证明复编](lean/README.md)
+[项目主页](https://hexahedralmesh.com) · [论文 PDF](Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf) · [English](README.md) · [Lean 主定理](lean/statement/BoundaryInput.lean#L442) · [构造与代码对照](docs/construction.md) · [BibTeX](#引用)
 
-本仓库提供 Hongyang Lin 和 Rui Xu 的论文 [Every Convex Bicuboid Admits a Geometric Hex Mesh](HexahedronMeshProofPaper.pdf) 的构造代码和形式化证明。[引用信息](CITATION.cff)
+**我们证明了 [TOPP 27 六面体化问题](https://topp.openproblem.net/p27) 的凸双立方十面体情形。** 任意符合条件的凸双立方十面体，都能剖分为**至多 496 个凸六面体**。每个单元的六张面都是平面四边形，原来的十张外面全部完整保留。
 
-**给定十张四边形外面，能不能把内部填满凸六面体，同时一张外面都不切开？** 对于凸双立方十面体，这个仓库给出一套精确有理数算法，以及一份 Lean 4 证明。对所有符合条件的输入，**至多 496 个六面体就够了**。
+本仓库收录 Hongyang Lin 和 Rui Xu 的论文 [Every Convex Bicuboid Admits a Geometric Hex Mesh](Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf)、定理 3.1 的 [Lean 4 证明](lean/README.md)和[精确有理数构造代码](bicuboid/api.py)。
 
 ![腰环不共面的双立方十面体、跨过四条腰棱的鞍面，以及六面体网格的平面截面](docs/waist.png)
 
 想象两个立方体沿一个面粘在一起。它们的外表面一共十张，中间一圈有四个顶点。只要这四个点不共面，原来那张公共面就无法继续充当平面四边形。中间的鞍面展示了困难所在。右图是[放大内部核心的网格](examples/expanded.hex.gz)，外边界和默认样例完全相同，内部顶点的位置有所不同。平面 `x − 2y + z = 1` 恰好切过 176 个单元。
+
+## TOPP 27 中为什么会出现十面体？
+
+[The Open Problems Project 的第 27 题](https://topp.openproblem.net/p27)问道，如果一个单连通多面体的表面已经划分成偶数个四边形，能否保留每一张边界四边形，用六面体填满内部？如果进一步要求每张单元面的四个顶点共面，一般情形仍然开放。
+
+在 [Bern、Eppstein 和 Erickson 的归约](https://arxiv.org/pdf/cs/0108020#page=10)中，两块相邻区域之间有一张翘曲的公共面。去掉这张面，两边各留下五张平面四边形，合起来就围成了一个双立方十面体。这正是他们提出的第 2 个开放问题研究的对象。本文解决了其中全部**凸**的情形，包括腰环不共面的情况。要沿这条路线推广到一般三维球体，还需要保证归约既保留原边界，又能让所得的每个局部块都满足凸性。
 
 ## 先试两个例子
 
@@ -79,10 +85,24 @@ python3.12 lean/prove.py --packages ../lean-deps/.lake/packages --work ../lean-r
 
 ## 适用范围与数值精度
 
-论文定理 3.1 适用于具有指定连接关系的凸双立方十面体。边界为任意四边形网格的三维球体是否都能这样剖分，仍超出本定理的范围。496 是统一上界，尚未证明最优，也没有统一的单元形状质量保证。Lean 证明针对实数上的几何构造。Python 实现另外通过独立的坐标复算和精确的几何测试检验。
+496 是统一上界，尚未证明最优，也没有统一的单元形状质量保证。Lean 证明针对实数上的几何构造。Python 实现另外通过独立的坐标复算和精确的几何测试检验。
 
 **请保留有理数坐标用于复验。** 默认参数可能产生很薄的单元。论文的舍入实验中，68 组自适应构造结果有 18 组在转为双精度后，至少有一格的角点 Jacobian 行列式非正。即使八个角点都通过，仍需检查整个单元。导出到数值模拟软件后应重新检验。
 
 ## 许可证
 
 Python 实现、Lean 证明与验证脚本采用 [MIT 许可证](LICENSE)。论文与插图不在本软件许可范围内。Lean、Mathlib 等外部依赖各自遵循其许可证。
+
+## 引用
+
+使用本构造或形式化证明时，可引用[论文手稿](Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf)。仓库另提供 [CITATION.cff](CITATION.cff)。
+
+```bibtex
+@unpublished{lin2026bicuboid,
+  author = {Lin, Hongyang and Xu, Rui},
+  title  = {{Every Convex Bicuboid Admits a Geometric Hex Mesh}},
+  year   = {2026},
+  note   = {Manuscript},
+  url    = {https://hexahedralmesh.com}
+}
+```

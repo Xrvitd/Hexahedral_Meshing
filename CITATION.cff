@@ -5,13 +5,15 @@ title: "Hexahedral meshing of convex bicuboids"
 authors:
   - name: "Hexahedral_Meshing contributors"
 repository-code: "https://github.com/Xrvitd/Hexahedral_Meshing"
+url: "https://hexahedralmesh.com"
 license: MIT
 preferred-citation:
   type: unpublished
+  year: 2026
   title: "Every Convex Bicuboid Admits a Geometric Hex Mesh"
   authors:
     - family-names: Lin
       given-names: Hongyang
     - family-names: Xu
       given-names: Rui
-  url: "https://github.com/Xrvitd/Hexahedral_Meshing/blob/main/HexahedronMeshProofPaper.pdf"
+  url: "https://github.com/Xrvitd/Hexahedral_Meshing/blob/main/Every-Convex-Bicuboid-Admits-a-Geometric-Hex-Mesh.pdf"
