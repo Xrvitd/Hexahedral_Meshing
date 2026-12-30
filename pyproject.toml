@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bicuboid-meshing"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Boundary-preserving hexahedral meshes of convex bicuboids using exact rational arithmetic"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Xrvitd/Hexahedral_Meshing"
+
+[project.scripts]
+bicuboid = "bicuboid.__main__:main"
+
+[tool.setuptools]
+packages = ["bicuboid", "bicuboid._core"]
+
+[tool.setuptools.package-data]
+"bicuboid._core" = ["tables.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["lean/bicuboid-formal"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+# Homogeneous formulas use the letter O for the apex and l for the second scale.
+ignore = ["E741"]

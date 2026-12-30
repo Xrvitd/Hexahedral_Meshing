@@ -1,0 +1,2 @@
+'HexMesh.Cone.Shell.Original.glue_first_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.shared_intact' depends on axioms: [propext, Classical.choice, Quot.sound]

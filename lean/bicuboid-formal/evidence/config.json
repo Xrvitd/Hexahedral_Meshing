@@ -1,0 +1,1552 @@
+{
+  "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "packages": {
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "processes": 5,
+  "threads_per_lean": 1,
+  "clean_objects": true,
+  "modules": 422,
+  "imports": {
+    "Bridge": [
+      "Cone.PlainBound",
+      "Cone.TriBound",
+      "Lean.Util.CollectAxioms"
+    ],
+    "Cone": [
+      "Cone.TriSeven",
+      "Cone.TriPattern",
+      "Cone.ShapeGap",
+      "Cone.TriSingle",
+      "Cone.ShapeWall",
+      "Cone.TriBound",
+      "Cone.StrandFour",
+      "Cone.BridgeBound",
+      "Cone.FoldSix",
+      "Cone.FoldNet",
+      "Cone.FoldBound",
+      "Cone.PhysicalMap",
+      "Cone.ScaledBound",
+      "Cone.NetBound",
+      "Cone.SingleBound",
+      "Cone.PortBound",
+      "Cone.BarBound",
+      "Cone.CornerBound",
+      "Cone.CrownBound",
+      "Cone.DriftBound",
+      "Cone.Shared",
+      "Cone.Align",
+      "Cone.Directed",
+      "Cone.Focused",
+      "Cone.OneAxis",
+      "Cone.Halves",
+      "Cone.Parallel",
+      "Cone.Triple",
+      "Cone.Stacks",
+      "Cone.Twin",
+      "Cone.Mantle",
+      "Cone.Adaptive"
+    ],
+    "Cone.Adaptive": [
+      "Cone.RatioTest",
+      "Cone.Convex"
+    ],
+    "Cone.Ahead": [
+      "Cone.OneAxis"
+    ],
+    "Cone.Align": [
+      "Cone.Slopes"
+    ],
+    "Cone.AllJoin": [
+      "Cone.CornerBound"
+    ],
+    "Cone.Area": [
+      "Cone.Collapse"
+    ],
+    "Cone.Around": [
+      "Cone.Sides"
+    ],
+    "Cone.Assignment": [
+      "Cone.Coupling"
+    ],
+    "Cone.Back": [
+      "Cone.Coordinates"
+    ],
+    "Cone.Balance": [
+      "Cone.Current"
+    ],
+    "Cone.BarAngle": [
+      "Cone.BarLight"
+    ],
+    "Cone.BarBound": [
+      "Cone.BarFlow"
+    ],
+    "Cone.BarFlow": [
+      "Cone.BarAngle"
+    ],
+    "Cone.BarLight": [
+      "Cone.Bars"
+    ],
+    "Cone.Barrier": [
+      "Cone.Warp"
+    ],
+    "Cone.Bars": [
+      "Cone.AllJoin"
+    ],
+    "Cone.Barycentric": [
+      "Cone.PyramidShape"
+    ],
+    "Cone.Beam": [
+      "Cone.GlideCap"
+    ],
+    "Cone.Belt.Checked": [
+      "Cone.Belt.Checks.G00"
+    ],
+    "Cone.Belt.Checks.G00": [
+      "Cone.Checks",
+      "Cone.Belt.Data"
+    ],
+    "Cone.Belt.Data": [
+      "Cone.Belt.points",
+      "Cone.Belt.planes",
+      "Cone.Belt.cells",
+      "Cone.Belt.rim"
+    ],
+    "Cone.Belt.Ports": [
+      "Cone.Belt.Data",
+      "Cone.Pattern"
+    ],
+    "Cone.Belt.cells": [
+      "Cone.Check"
+    ],
+    "Cone.Belt.planes": [
+      "Cone.Check"
+    ],
+    "Cone.Belt.points": [
+      "Cone.Check"
+    ],
+    "Cone.Belt.rim": [
+      "Cone.Check"
+    ],
+    "Cone.Boundary": [
+      "Cone.Coning"
+    ],
+    "Cone.Box": [
+      "Cone.Span"
+    ],
+    "Cone.Bricks": [
+      "Cone.Chart"
+    ],
+    "Cone.BridgeBound": [
+      "Cone.BridgeWindow"
+    ],
+    "Cone.BridgeCharts": [
+      "Cone.BridgeFrame"
+    ],
+    "Cone.BridgeFaces": [
+      "Cone.BridgeCharts"
+    ],
+    "Cone.BridgeFrame": [
+      "Cone.BridgeLaw"
+    ],
+    "Cone.BridgeJoin": [
+      "Cone.BridgeMatch"
+    ],
+    "Cone.BridgeLaw": [
+      "Cone.FoldSix"
+    ],
+    "Cone.BridgeMatch": [
+      "Cone.BridgeFaces"
+    ],
+    "Cone.BridgePoles": [
+      "Cone.BridgeVolumes"
+    ],
+    "Cone.BridgeVolumes": [
+      "Cone.BridgeJoin"
+    ],
+    "Cone.BridgeWindow": [
+      "Cone.BridgePoles"
+    ],
+    "Cone.Canopy": [
+      "Cone.Shutter"
+    ],
+    "Cone.ChainMesh": [
+      "Cone.Rising"
+    ],
+    "Cone.Change": [
+      "Cone.Projective"
+    ],
+    "Cone.Chart": [
+      "Cone.Meaning"
+    ],
+    "Cone.Charting": [
+      "Cone.Motor"
+    ],
+    "Cone.Check": [
+      "Cone.Poly"
+    ],
+    "Cone.Checks": [
+      "Cone.Sequence"
+    ],
+    "Cone.Choices": [
+      "Cone.Forest",
+      "Cone.Straight"
+    ],
+    "Cone.Chord": [
+      "Cone.Real"
+    ],
+    "Cone.Circulation": [
+      "Cone.Shared"
+    ],
+    "Cone.Closest": [
+      "Cone.SecantWalk"
+    ],
+    "Cone.Collapse": [
+      "Cone.Cotransfer"
+    ],
+    "Cone.ColumnProduct": [
+      "Cone.EdgeLengths"
+    ],
+    "Cone.Compass": [
+      "Cone.FaceChoice"
+    ],
+    "Cone.Compatibility": [
+      "Cone.Boundary"
+    ],
+    "Cone.ConeEdge": [
+      "Cone.ConeGate"
+    ],
+    "Cone.ConeGate": [
+      "Cone.ConeTest"
+    ],
+    "Cone.ConeTest": [
+      "Cone.CrownBound"
+    ],
+    "Cone.Coning": [
+      "Cone.Assignment"
+    ],
+    "Cone.Contact": [
+      "Cone.Cover"
+    ],
+    "Cone.Convex": [
+      "Cone.Compatibility"
+    ],
+    "Cone.Coordinates": [
+      "Cone.TwoStep"
+    ],
+    "Cone.Core.Checked": [
+      "Cone.Core.Checks.G00",
+      "Cone.Core.Checks.G01",
+      "Cone.Core.Checks.G02",
+      "Cone.Core.Checks.G03",
+      "Cone.Core.Checks.G04",
+      "Cone.Core.Checks.G05",
+      "Cone.Core.Checks.G06",
+      "Cone.Core.Checks.G07",
+      "Cone.Core.Checks.G08",
+      "Cone.Core.Checks.G09",
+      "Cone.Core.Checks.G10",
+      "Cone.Core.Checks.G11",
+      "Cone.Core.Checks.G12",
+      "Cone.Core.Checks.G13",
+      "Cone.Core.Checks.G14",
+      "Cone.Core.Checks.G15",
+      "Cone.Core.Checks.G16",
+      "Cone.Core.Checks.G17",
+      "Cone.Core.Checks.G18",
+      "Cone.Core.Checks.G19",
+      "Cone.Core.Checks.G20",
+      "Cone.Core.Checks.G21",
+      "Cone.Core.Checks.G22",
+      "Cone.Core.Checks.G23",
+      "Cone.Core.Checks.G24",
+      "Cone.Core.Checks.G25",
+      "Cone.Core.Checks.G26",
+      "Cone.Core.Checks.G27"
+    ],
+    "Cone.Core.Checks.G00": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G01": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G02": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G03": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G04": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G05": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G06": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G07": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G08": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G09": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G10": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G11": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G12": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G13": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G14": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G15": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G16": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G17": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G18": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G19": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G20": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G21": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G22": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G23": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G24": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G25": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G26": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Checks.G27": [
+      "Cone.Checks",
+      "Cone.Core.Data"
+    ],
+    "Cone.Core.Data": [
+      "Cone.Core.points",
+      "Cone.Core.planes",
+      "Cone.Core.cells",
+      "Cone.Core.rim"
+    ],
+    "Cone.Core.Ports": [
+      "Cone.Core.Data",
+      "Cone.Pattern"
+    ],
+    "Cone.Core.cells": [
+      "Cone.Check"
+    ],
+    "Cone.Core.planes": [
+      "Cone.Check"
+    ],
+    "Cone.Core.points": [
+      "Cone.Check"
+    ],
+    "Cone.Core.rim": [
+      "Cone.Check"
+    ],
+    "Cone.CornerAim": [
+      "Cone.CornerLight"
+    ],
+    "Cone.CornerBound": [
+      "Cone.CornerFlow"
+    ],
+    "Cone.CornerFlow": [
+      "Cone.CornerMesh"
+    ],
+    "Cone.CornerLight": [
+      "Cone.HingeRay"
+    ],
+    "Cone.CornerMesh": [
+      "Cone.LastAxis"
+    ],
+    "Cone.Corners": [
+      "Cone.MeshChange"
+    ],
+    "Cone.Cotransfer": [
+      "Cone.Rigidity"
+    ],
+    "Cone.Coupling": [
+      "Cone.Shell",
+      "Cone.Around"
+    ],
+    "Cone.Cover": [
+      "Cone.Inside"
+    ],
+    "Cone.Crossing": [
+      "Cone.Equator"
+    ],
+    "Cone.Crown": [
+      "Cone.DriftBound"
+    ],
+    "Cone.CrownAim": [
+      "Cone.CrownMove"
+    ],
+    "Cone.CrownBound": [
+      "Cone.CrownRatio"
+    ],
+    "Cone.CrownJoin": [
+      "Cone.CrownSides"
+    ],
+    "Cone.CrownMove": [
+      "Cone.Crown"
+    ],
+    "Cone.CrownRatio": [
+      "Cone.CrownJoin"
+    ],
+    "Cone.CrownSides": [
+      "Cone.CrownAim"
+    ],
+    "Cone.CubeMiddle": [
+      "Cone.CubeMinors"
+    ],
+    "Cone.CubeMinors": [
+      "Cone.PolarCube"
+    ],
+    "Cone.Current": [
+      "Cone.Order",
+      "Cone.Star"
+    ],
+    "Cone.Cut": [
+      "Cone.Contact"
+    ],
+    "Cone.Deck": [
+      "Cone.PlaneSide"
+    ],
+    "Cone.Dense": [
+      "Cone.Transport"
+    ],
+    "Cone.Directed": [
+      "Cone.ChainMesh"
+    ],
+    "Cone.Dispatch": [
+      "Cone.Tight",
+      "Cone.Ahead"
+    ],
+    "Cone.Distance": [
+      "Cone.Tune"
+    ],
+    "Cone.Drift": [
+      "Cone.Sight"
+    ],
+    "Cone.DriftBound": [
+      "Cone.DriftFrame"
+    ],
+    "Cone.DriftFrame": [
+      "Cone.DriftLayer"
+    ],
+    "Cone.DriftLayer": [
+      "Cone.DriftMotion"
+    ],
+    "Cone.DriftMotion": [
+      "Cone.DriftPlanes"
+    ],
+    "Cone.DriftPlanes": [
+      "Cone.Drift"
+    ],
+    "Cone.EdgeLengths": [
+      "Cone.PolarCube",
+      "Mathlib.Data.Real.Sqrt"
+    ],
+    "Cone.ElementMap": [
+      "Cone.CubeMiddle"
+    ],
+    "Cone.Envelope": [
+      "Cone.FluxMesh"
+    ],
+    "Cone.Equator": [
+      "Cone.Align"
+    ],
+    "Cone.FaceChoice": [
+      "Cone.Rotate"
+    ],
+    "Cone.Fan": [
+      "Cone.Patch"
+    ],
+    "Cone.Ferry": [
+      "Cone.Compass"
+    ],
+    "Cone.Flap": [
+      "Cone.TwinSweep"
+    ],
+    "Cone.FlapCover": [
+      "Cone.FlapRim"
+    ],
+    "Cone.FlapPort": [
+      "Cone.FlapCover"
+    ],
+    "Cone.FlapRim": [
+      "Cone.FlapSolid"
+    ],
+    "Cone.FlapRoute": [
+      "Cone.LedgeRoute"
+    ],
+    "Cone.FlapSolid": [
+      "Cone.Flap"
+    ],
+    "Cone.FlatCycle": [
+      "Cone.ParallelQuad"
+    ],
+    "Cone.FlexRing": [
+      "Cone.Circulation"
+    ],
+    "Cone.Flight": [
+      "Cone.RimRun"
+    ],
+    "Cone.FluxMesh": [
+      "Cone.Balance"
+    ],
+    "Cone.Focused": [
+      "Cone.Dispatch"
+    ],
+    "Cone.FoldBound": [
+      "Cone.FoldFill"
+    ],
+    "Cone.FoldChart": [
+      "Cone.FoldSum"
+    ],
+    "Cone.FoldDouble": [
+      "Cone.FoldTriple"
+    ],
+    "Cone.FoldFill": [
+      "Cone.FoldWeights"
+    ],
+    "Cone.FoldNet": [
+      "Cone.FoldBound"
+    ],
+    "Cone.FoldRing": [
+      "Cone.FoldDouble"
+    ],
+    "Cone.FoldSix": [
+      "Cone.FoldTabs"
+    ],
+    "Cone.FoldSum": [
+      "Cone.NetBound"
+    ],
+    "Cone.FoldTabs": [
+      "Cone.FoldNet"
+    ],
+    "Cone.FoldTriple": [
+      "Cone.BridgeBound"
+    ],
+    "Cone.FoldWeights": [
+      "Cone.FoldChart"
+    ],
+    "Cone.Follow": [
+      "Cone.Ferry"
+    ],
+    "Cone.Forest": [
+      "Cone.Coupling"
+    ],
+    "Cone.Fork": [
+      "Cone.Swatch"
+    ],
+    "Cone.Fragment": [
+      "Cone.Envelope",
+      "Cone.Barycentric"
+    ],
+    "Cone.Glide": [
+      "Cone.Stacks"
+    ],
+    "Cone.GlideCap": [
+      "Cone.Glide"
+    ],
+    "Cone.GuideRay": [
+      "Cone.Guides"
+    ],
+    "Cone.Guides": [
+      "Cone.LedgeSide"
+    ],
+    "Cone.Halves": [
+      "Cone.Plate"
+    ],
+    "Cone.Healing": [
+      "Cone.SweepBlocks"
+    ],
+    "Cone.Hinge": [
+      "Cone.Local"
+    ],
+    "Cone.HingeMark": [
+      "Cone.LensLow"
+    ],
+    "Cone.HingeRay": [
+      "Cone.HingeMark"
+    ],
+    "Cone.Inside": [
+      "Cone.Dense",
+      "Cone.Place"
+    ],
+    "Cone.Invariant": [
+      "Cone.Spokes"
+    ],
+    "Cone.Landing": [
+      "Cone.GuideRay",
+      "Cone.FlapPort"
+    ],
+    "Cone.LastAxis": [
+      "Cone.CornerAim"
+    ],
+    "Cone.Layer": [
+      "Cone.Ready"
+    ],
+    "Cone.Layout": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.LayoutDet": [
+      "Cone.Layout"
+    ],
+    "Cone.LayoutPos": [
+      "Cone.LayoutDet"
+    ],
+    "Cone.Ledge": [
+      "Cone.SkewBar"
+    ],
+    "Cone.LedgeLight": [
+      "Cone.Landing"
+    ],
+    "Cone.LedgeRoute": [
+      "Cone.LedgeLight"
+    ],
+    "Cone.LedgeSide": [
+      "Cone.Ledge"
+    ],
+    "Cone.Lens": [
+      "Cone.ConeEdge"
+    ],
+    "Cone.LensCap": [
+      "Cone.Lens"
+    ],
+    "Cone.LensLow": [
+      "Cone.LensMove"
+    ],
+    "Cone.LensMove": [
+      "Cone.LensView"
+    ],
+    "Cone.LensView": [
+      "Cone.LensCap"
+    ],
+    "Cone.Light": [
+      "Cone.Normalize"
+    ],
+    "Cone.Local": [
+      "Cone.Bricks",
+      "Cone.Core.Ports",
+      "Cone.Wing.Ports",
+      "Cone.Belt.Ports",
+      "Cone.Core.Checked",
+      "Cone.Wing.Checked",
+      "Cone.Belt.Checked"
+    ],
+    "Cone.Locked": [
+      "Cone.Shadow"
+    ],
+    "Cone.Looking": [
+      "Cone.Focused"
+    ],
+    "Cone.Loop": [
+      "Cone.Fan"
+    ],
+    "Cone.LowAim": [
+      "Cone.LowFan"
+    ],
+    "Cone.LowFan": [
+      "Cone.TwinSweep"
+    ],
+    "Cone.LowMove": [
+      "Cone.LowAim"
+    ],
+    "Cone.Mantle": [
+      "Cone.Motion"
+    ],
+    "Cone.Margin00": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.Margin01": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.Margin10": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.Margin11": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.Margin20": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.Margin21": [
+      "Cone.PowerCheck"
+    ],
+    "Cone.Meaning": [
+      "Cone.Pattern"
+    ],
+    "Cone.Mesh": [
+      "Cone.Cut"
+    ],
+    "Cone.MeshChange": [
+      "Cone.Change"
+    ],
+    "Cone.Motion": [
+      "Cone.Distance"
+    ],
+    "Cone.Motor": [
+      "Cone.Strides"
+    ],
+    "Cone.NetBound": [
+      "Cone.NetCircuit",
+      "Cone.Stacks"
+    ],
+    "Cone.NetCircuit": [
+      "Cone.NetPair"
+    ],
+    "Cone.NetLedger": [
+      "Cone.SingleBound"
+    ],
+    "Cone.NetPair": [
+      "Cone.NetLedger"
+    ],
+    "Cone.Normalize": [
+      "Cone.TwoEnds"
+    ],
+    "Cone.OneAxis": [
+      "Cone.Barrier"
+    ],
+    "Cone.Order": [
+      "Cone.Volume"
+    ],
+    "Cone.Orientation": [
+      "Cone.Sequence",
+      "Mathlib.Analysis.Convex.Topology",
+      "Mathlib.Topology.Order.IntermediateValue",
+      "Mathlib.Tactic.FunProp"
+    ],
+    "Cone.Outer": [
+      "Cone.Mesh"
+    ],
+    "Cone.Panel": [
+      "Cone.Outer"
+    ],
+    "Cone.Parallel": [
+      "Cone.Strut"
+    ],
+    "Cone.ParallelQuad": [
+      "Cone.FlexRing"
+    ],
+    "Cone.ParamCube": [
+      "Cone.WallSteps"
+    ],
+    "Cone.Patch": [
+      "Cone.Rail"
+    ],
+    "Cone.Pattern": [
+      "Cone.Slip"
+    ],
+    "Cone.Physical": [
+      "Cone.Corners"
+    ],
+    "Cone.PhysicalMap": [
+      "Cone.ParamCube",
+      "Cone.ScaledBound"
+    ],
+    "Cone.Place": [
+      "Cone.Real"
+    ],
+    "Cone.PlainBound": [
+      "Cone.PlainPairs",
+      "Cone.CrownRatio"
+    ],
+    "Cone.PlainCore.Checked": [
+      "Cone.PlainCore.Checks.G00",
+      "Cone.PlainCore.Checks.G01",
+      "Cone.PlainCore.Checks.G02",
+      "Cone.PlainCore.Checks.G03",
+      "Cone.PlainCore.Checks.G04",
+      "Cone.PlainCore.Checks.G05",
+      "Cone.PlainCore.Checks.G06",
+      "Cone.PlainCore.Checks.G07",
+      "Cone.PlainCore.Checks.G08",
+      "Cone.PlainCore.Checks.G09",
+      "Cone.PlainCore.Checks.G10",
+      "Cone.PlainCore.Checks.G11",
+      "Cone.PlainCore.Checks.G12",
+      "Cone.PlainCore.Checks.G13",
+      "Cone.PlainCore.Checks.G14",
+      "Cone.PlainCore.Checks.G15",
+      "Cone.PlainCore.Checks.G16",
+      "Cone.PlainCore.Checks.G17",
+      "Cone.PlainCore.Checks.G18",
+      "Cone.PlainCore.Checks.G19",
+      "Cone.PlainCore.Checks.G20",
+      "Cone.PlainCore.Checks.G21",
+      "Cone.PlainCore.Checks.G22",
+      "Cone.PlainCore.Checks.G23",
+      "Cone.PlainCore.Checks.G24",
+      "Cone.PlainCore.Checks.G25",
+      "Cone.PlainCore.Checks.G26",
+      "Cone.PlainCore.Checks.G27",
+      "Cone.PlainCore.Checks.G28",
+      "Cone.PlainCore.Checks.G29"
+    ],
+    "Cone.PlainCore.Checks.G00": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G01": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G02": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G03": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G04": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G05": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G06": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G07": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G08": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G09": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G10": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G11": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G12": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G13": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G14": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G15": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G16": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G17": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G18": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G19": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G20": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G21": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G22": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G23": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G24": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G25": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G26": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G27": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G28": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Checks.G29": [
+      "Cone.Checks",
+      "Cone.PlainCore.Data"
+    ],
+    "Cone.PlainCore.Data": [
+      "Cone.PlainCore.points",
+      "Cone.PlainCore.planes",
+      "Cone.PlainCore.cells",
+      "Cone.PlainCore.rim"
+    ],
+    "Cone.PlainCore.Ports": [
+      "Cone.PlainCore.Data",
+      "Cone.Pattern"
+    ],
+    "Cone.PlainCore.cells": [
+      "Cone.Check"
+    ],
+    "Cone.PlainCore.planes": [
+      "Cone.Check"
+    ],
+    "Cone.PlainCore.points": [
+      "Cone.Check"
+    ],
+    "Cone.PlainCore.rim": [
+      "Cone.Check"
+    ],
+    "Cone.PlainPairs": [
+      "Cone.PlainCore.Ports",
+      "Cone.PlainCore.Checked",
+      "Cone.Ready"
+    ],
+    "Cone.PlaneSide": [
+      "Cone.Canopy"
+    ],
+    "Cone.Plate": [
+      "Cone.Parallel"
+    ],
+    "Cone.PolarCube": [
+      "Cone.Order"
+    ],
+    "Cone.PoleOrbit": [
+      "Cone.FoldRing"
+    ],
+    "Cone.Poles": [
+      "Cone.Layout"
+    ],
+    "Cone.Poly": [
+      "Geometry",
+      "Mathlib.Data.Nat.Factorization.Basic"
+    ],
+    "Cone.PortBound": [
+      "Cone.PortMesh"
+    ],
+    "Cone.PortJoin": [
+      "Cone.FlapRoute"
+    ],
+    "Cone.PortMesh": [
+      "Cone.PortJoin"
+    ],
+    "Cone.PowerCheck": [
+      "Cone.Tiny"
+    ],
+    "Cone.Projective": [
+      "Cone.Mesh"
+    ],
+    "Cone.Pull": [
+      "Cone.Mantle"
+    ],
+    "Cone.PyramidShape": [
+      "Cone.Physical"
+    ],
+    "Cone.QualityBound": [
+      "Cone.PortBound",
+      "Cone.PhysicalMap"
+    ],
+    "Cone.Radial": [
+      "Cone.Star"
+    ],
+    "Cone.Rail": [
+      "Cone.Shutter"
+    ],
+    "Cone.RatioTest": [
+      "Cone.Choices",
+      "Cone.Coning"
+    ],
+    "Cone.Rays": [
+      "Cone.Halves"
+    ],
+    "Cone.Ready": [
+      "Cone.Rise"
+    ],
+    "Cone.Real": [
+      "Cone.Orientation",
+      "Solid",
+      "Polytopes"
+    ],
+    "Cone.Rigidity": [
+      "Cone.Invariant"
+    ],
+    "Cone.RimChart": [
+      "Cone.RimLight"
+    ],
+    "Cone.RimLight": [
+      "Cone.FlatCycle"
+    ],
+    "Cone.RimRun": [
+      "Cone.Loop"
+    ],
+    "Cone.RingRays": [
+      "Cone.Rays"
+    ],
+    "Cone.Rise": [
+      "Cone.Wrap"
+    ],
+    "Cone.Rising": [
+      "Cone.Looking"
+    ],
+    "Cone.Rotate": [
+      "Cone.Charting"
+    ],
+    "Cone.Ruling": [
+      "Cone.Triple"
+    ],
+    "Cone.ScaledBound": [
+      "Cone.ColumnProduct"
+    ],
+    "Cone.Seams": [
+      "Cone.Healing"
+    ],
+    "Cone.SecantWalk": [
+      "Cone.TwoOrders"
+    ],
+    "Cone.Sector": [
+      "Cone.ElementMap"
+    ],
+    "Cone.Sequence": [
+      "Cone.Check"
+    ],
+    "Cone.Shadow": [
+      "Cone.RingRays"
+    ],
+    "Cone.ShapeAdj": [
+      "Cone.ShapeWeights"
+    ],
+    "Cone.ShapeBound": [
+      "Cone.ShapeCubic"
+    ],
+    "Cone.ShapeBox": [
+      "Cone.ShapeBound"
+    ],
+    "Cone.ShapeColumns": [
+      "Cone.ScaledBound"
+    ],
+    "Cone.ShapeCubic": [
+      "Cone.ShapeAdj"
+    ],
+    "Cone.ShapeGap": [
+      "Cone.ShapePrism"
+    ],
+    "Cone.ShapePrism": [
+      "Cone.ShapeWall"
+    ],
+    "Cone.ShapeThickness": [
+      "Cone.ShapeBox"
+    ],
+    "Cone.ShapeWall": [
+      "Cone.ShapeThickness",
+      "Cone.QualityBound"
+    ],
+    "Cone.ShapeWeights": [
+      "Cone.ShapeColumns"
+    ],
+    "Cone.Shared": [
+      "Cone.United"
+    ],
+    "Cone.Shell": [
+      "Cone.Radial",
+      "Cone.Hinge"
+    ],
+    "Cone.Shutter": [
+      "Cone.Layer"
+    ],
+    "Cone.Sides": [
+      "Cone.Shell"
+    ],
+    "Cone.Sight": [
+      "Cone.RimChart"
+    ],
+    "Cone.SingleBound": [
+      "Cone.SingleDial"
+    ],
+    "Cone.SingleDial": [
+      "Cone.ThreeRatios"
+    ],
+    "Cone.SkewBar": [
+      "Cone.BarBound"
+    ],
+    "Cone.Slide": [
+      "Cone.Directed"
+    ],
+    "Cone.Slip": [
+      "Cone.Fragment"
+    ],
+    "Cone.Slopes": [
+      "Cone.Slide"
+    ],
+    "Cone.Span": [
+      "Cone.Adaptive"
+    ],
+    "Cone.Spokes": [
+      "Cone.Locked"
+    ],
+    "Cone.Stacks": [
+      "Cone.Twin"
+    ],
+    "Cone.Star": [
+      "Cone.Outer"
+    ],
+    "Cone.Straight": [
+      "Cone.Assignment"
+    ],
+    "Cone.StrandBound": [
+      "Cone.StrandSum"
+    ],
+    "Cone.StrandFour": [
+      "Cone.StrandBound"
+    ],
+    "Cone.StrandSum": [
+      "Cone.PoleOrbit"
+    ],
+    "Cone.Strides": [
+      "Cone.Beam"
+    ],
+    "Cone.Strut": [
+      "Cone.Ruling"
+    ],
+    "Cone.Swatch": [
+      "Cone.Crossing"
+    ],
+    "Cone.SweepBlocks": [
+      "Cone.Margin00",
+      "Cone.Margin01",
+      "Cone.Margin10",
+      "Cone.Margin11",
+      "Cone.Margin20",
+      "Cone.Margin21",
+      "Cone.Poles",
+      "Cone.LayoutPos"
+    ],
+    "Cone.Sync": [
+      "Cone.Follow"
+    ],
+    "Cone.ThreeRatios": [
+      "Cone.QualityBound"
+    ],
+    "Cone.Tight": [
+      "Cone.Seams",
+      "Cone.Assignment"
+    ],
+    "Cone.Tiny": [
+      "Cone.Back"
+    ],
+    "Cone.Transport": [
+      "Cone.Chord"
+    ],
+    "Cone.TriBaseChart": [
+      "Cone.TriChain"
+    ],
+    "Cone.TriBottom": [
+      "Cone.TriSigns"
+    ],
+    "Cone.TriBound": [
+      "Cone.TriMesh",
+      "Cone.QualityBound"
+    ],
+    "Cone.TriCap": [
+      "Cone.TriReady"
+    ],
+    "Cone.TriChain": [
+      "Cone.TriHinge",
+      "Cone.TriBottom"
+    ],
+    "Cone.TriCharts": [
+      "Cone.TriBaseChart"
+    ],
+    "Cone.TriDuo": [
+      "Cone.TriGate"
+    ],
+    "Cone.TriEdge": [
+      "Cone.TriWest"
+    ],
+    "Cone.TriFront": [
+      "Cone.TriEdge"
+    ],
+    "Cone.TriGate": [
+      "Cone.TriCharts"
+    ],
+    "Cone.TriHinge": [
+      "Cone.TriRoof"
+    ],
+    "Cone.TriJoin": [
+      "Cone.TriLights"
+    ],
+    "Cone.TriLift": [
+      "Cone.PortMesh"
+    ],
+    "Cone.TriLights": [
+      "Cone.TriRefund"
+    ],
+    "Cone.TriMesh": [
+      "Cone.TriJoin"
+    ],
+    "Cone.TriPattern": [
+      "Cone.NetBound"
+    ],
+    "Cone.TriReady": [
+      "Cone.TriLift"
+    ],
+    "Cone.TriRefund": [
+      "Cone.TriSeam"
+    ],
+    "Cone.TriRoof": [
+      "Cone.TriFront"
+    ],
+    "Cone.TriRun": [
+      "Cone.TriDuo"
+    ],
+    "Cone.TriSeam": [
+      "Cone.TriRun"
+    ],
+    "Cone.TriSeven": [
+      "Cone.TriPattern"
+    ],
+    "Cone.TriSigns": [
+      "Cone.TriTune"
+    ],
+    "Cone.TriSingle": [
+      "Cone.TriBound",
+      "Cone.SingleDial"
+    ],
+    "Cone.TriSolid": [
+      "Cone.TriCap"
+    ],
+    "Cone.TriTune": [
+      "Cone.TriSolid"
+    ],
+    "Cone.TriWest": [
+      "Cone.TriSigns"
+    ],
+    "Cone.Triple": [
+      "Cone.Sync"
+    ],
+    "Cone.Tune": [
+      "Cone.Light"
+    ],
+    "Cone.Twin": [
+      "Cone.Pull"
+    ],
+    "Cone.TwinSweep": [
+      "Cone.Fork"
+    ],
+    "Cone.TwoEnds": [
+      "Cone.Deck"
+    ],
+    "Cone.TwoOrders": [
+      "Cone.Sector"
+    ],
+    "Cone.TwoStep": [
+      "Cone.Flight"
+    ],
+    "Cone.United": [
+      "Cone.LowMove"
+    ],
+    "Cone.Volume": [
+      "Cone.MeshChange",
+      "Mathlib.LinearAlgebra.Determinant"
+    ],
+    "Cone.WallSteps": [
+      "Cone.Closest"
+    ],
+    "Cone.Warp": [
+      "Cone.Area"
+    ],
+    "Cone.Wing.Checked": [
+      "Cone.Wing.Checks.G00",
+      "Cone.Wing.Checks.G01",
+      "Cone.Wing.Checks.G02",
+      "Cone.Wing.Checks.G03",
+      "Cone.Wing.Checks.G04",
+      "Cone.Wing.Checks.G05",
+      "Cone.Wing.Checks.G06",
+      "Cone.Wing.Checks.G07",
+      "Cone.Wing.Checks.G08",
+      "Cone.Wing.Checks.G09",
+      "Cone.Wing.Checks.G10",
+      "Cone.Wing.Checks.G11",
+      "Cone.Wing.Checks.G12",
+      "Cone.Wing.Checks.G13",
+      "Cone.Wing.Checks.G14",
+      "Cone.Wing.Checks.G15",
+      "Cone.Wing.Checks.G16",
+      "Cone.Wing.Checks.G17",
+      "Cone.Wing.Checks.G18",
+      "Cone.Wing.Checks.G19",
+      "Cone.Wing.Checks.G20",
+      "Cone.Wing.Checks.G21",
+      "Cone.Wing.Checks.G22",
+      "Cone.Wing.Checks.G23",
+      "Cone.Wing.Checks.G24",
+      "Cone.Wing.Checks.G25"
+    ],
+    "Cone.Wing.Checks.G00": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G01": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G02": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G03": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G04": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G05": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G06": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G07": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G08": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G09": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G10": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G11": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G12": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G13": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G14": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G15": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G16": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G17": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G18": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G19": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G20": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G21": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G22": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G23": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G24": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Checks.G25": [
+      "Cone.Checks",
+      "Cone.Wing.Data"
+    ],
+    "Cone.Wing.Data": [
+      "Cone.Wing.points",
+      "Cone.Wing.planes",
+      "Cone.Wing.cells",
+      "Cone.Wing.rim"
+    ],
+    "Cone.Wing.Ports": [
+      "Cone.Wing.Data",
+      "Cone.Pattern"
+    ],
+    "Cone.Wing.cells": [
+      "Cone.Check"
+    ],
+    "Cone.Wing.planes": [
+      "Cone.Check"
+    ],
+    "Cone.Wing.points": [
+      "Cone.Check"
+    ],
+    "Cone.Wing.rim": [
+      "Cone.Check"
+    ],
+    "Cone.Wrap": [
+      "Cone.Box"
+    ],
+    "CornerFloor": [
+      "Cone.ShapeWall"
+    ],
+    "FaceLattice": [
+      "Geometry"
+    ],
+    "FiniteOrbit": [],
+    "Geometry": [
+      "Mathlib.Analysis.Convex.Combination",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "LargeRows": [
+      "Std"
+    ],
+    "Partition": [
+      "FaceLattice"
+    ],
+    "PlainAudit": [
+      "Cone.PlainBound",
+      "Lean.Util.CollectAxioms"
+    ],
+    "Polytopes": [
+      "Solid",
+      "Mathlib.Analysis.Convex.Extreme"
+    ],
+    "Reading": [
+      "Cone.TriBound",
+      "Mathlib.Tactic.FieldSimp"
+    ],
+    "Relayer": [
+      "Cone.MeshChange"
+    ],
+    "Solid": [
+      "Partition",
+      "Mathlib.Analysis.Convex.Topology",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension"
+    ],
+    "ThinSample": []
+  }
+}

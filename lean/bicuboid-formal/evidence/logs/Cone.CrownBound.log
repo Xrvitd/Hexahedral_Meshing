@@ -1,0 +1,2 @@
+'HexMesh.Cone.Shell.Original.crown_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.crown_flat_intact' depends on axioms: [propext, Classical.choice, Quot.sound]

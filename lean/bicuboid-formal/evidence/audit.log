@@ -1,0 +1,95 @@
+COMPILER helper HexMesh.Cone.distribute._unsafe_rec
+COMPILER helper HexMesh.Cone.combine._unsafe_rec
+COMPILER helper HexMesh.Cone.Args.eval._unsafe_rec
+COMPILER helper HexMesh.Cone.put._unsafe_rec
+COMPILER helper HexMesh.Cone.times._unsafe_rec
+COMPILER helper HexMesh.Cone.Shell.Ratios.check._unsafe_rec
+ALL modules 422, local constants 11280, theorem declarations 8649
+ALL generated recursion helpers 6, dependencies on these helpers 0
+ALL dependency graph 37317, unsafe or partial dependencies 0
+ALL transitive axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Shell.Original.trident_intact  axioms [propext, Classical.choice, Quot.sound]
+  REQUIRED HexMesh.Cone.Axes.cross
+  REQUIRED HexMesh.Cone.Shell.Adaptive.weights
+  REQUIRED HexMesh.Cone.Collar.Window.triCore
+  REQUIRED HexMesh.Cone.Collar.Window.tridentJoin
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Double.merged
+  REQUIRED HexMesh.Cone.Shell.Original.quality_finish
+  ABSENT HexMesh.Cone.Axes.pairedFull
+  ABSENT HexMesh.Cone.Shell.Adaptive.Plain.project
+  ABSENT HexMesh.Cone.Collar.Window.rawPairs
+ROOT HexMesh.Cone.Shell.Original.plain544_intact  axioms [propext, Classical.choice, Quot.sound]
+  REQUIRED HexMesh.Cone.Axes.cross
+  REQUIRED HexMesh.Cone.Shell.Adaptive.weights
+  REQUIRED HexMesh.Cone.Axes.pairedFull
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Plain.project
+  REQUIRED HexMesh.Cone.Shell.Original.finish
+  ABSENT HexMesh.Cone.Collar.Window.triCore
+  ABSENT HexMesh.Cone.Collar.Window.tridentJoin
+  ABSENT HexMesh.Cone.Shell.Adaptive.Double.merged
+  ABSENT HexMesh.Cone.Shell.Original.quality_finish
+ROOT HexMesh.Cone.Shell.Original.common_bounds  axioms [propext, Classical.choice, Quot.sound]
+  REQUIRED HexMesh.Cone.Axes.cross
+  REQUIRED HexMesh.Cone.Shell.Adaptive.weights
+  REQUIRED HexMesh.Cone.Axes.pairedFull
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Plain.project
+  REQUIRED HexMesh.Cone.Collar.Window.triCore
+  REQUIRED HexMesh.Cone.Collar.Window.tridentJoin
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Double.merged
+  REQUIRED HexMesh.Cone.Collar.Window.rawPairs
+  REQUIRED HexMesh.Cone.Shell.Original.trident_intact
+  REQUIRED HexMesh.Cone.Shell.Original.quality_finish
+ROOT HexMesh.Cone.Collar.Window.rawPairs  axioms [propext, Classical.choice, Quot.sound]
+  REQUIRED HexMesh.Cone.Axes.cross
+  REQUIRED HexMesh.Cone.Shell.Adaptive.weights
+  REQUIRED HexMesh.Cone.Axes.pairedFull
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Plain.project
+  ABSENT HexMesh.Cone.Collar.Window.triCore
+  ABSENT HexMesh.Cone.Collar.Window.tridentJoin
+  ABSENT HexMesh.Cone.Shell.Adaptive.Double.merged
+ROOT HexMesh.Cone.Collar.Window.twoCores  axioms [propext, Classical.choice, Quot.sound]
+  REQUIRED HexMesh.Cone.Axes.cross
+  REQUIRED HexMesh.Cone.Shell.Adaptive.weights
+  REQUIRED HexMesh.Cone.Axes.pairedFull
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Plain.project
+  REQUIRED HexMesh.Cone.Collar.Window.triCore
+  REQUIRED HexMesh.Cone.Collar.Window.tridentJoin
+  REQUIRED HexMesh.Cone.Shell.Adaptive.Double.merged
+ROOT HexMesh.Cone.Collar.Window.paired_shells  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Collar.Window.triCore  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Collar.Window.tridentJoin  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Shell.Original.quality_finish  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Paper.common_point_iff  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Paper.one_tick_iff  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Paper.agreement  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Paper.counts  axioms []
+ROOT HexMesh.Cone.Trilinear.Shape.wall_limit  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Trilinear.Shape.Cols.face_floor  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Trilinear.Shape.Cols.bound_at_face  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Trilinear.Shape.Cols.s08_corner  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Trilinear.Shape.Cols.normal_corner  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Trilinear.Shape.Cols.optimal_completion  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Relayer.on_new_cap  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Relayer.pull_scale  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Relayer.moved_corner  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Relayer.two_steps  axioms [propext, Quot.sound, Classical.choice]
+ROOT HexMesh.Cone.Relayer.pull_row  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Relayer.coherent  axioms [propext, Quot.sound, Classical.choice]
+ROOT HexMesh.Cone.Relayer.carry_mesh  axioms [propext, Classical.choice, Quot.sound]
+ROOT HexMesh.Cone.Relayer.relayer  axioms [propext, Classical.choice, Quot.sound]
+  REQUIRED HexMesh.Cone.Relayer.carry_mesh
+  REQUIRED HexMesh.Cone.Mesh.transport
+  REQUIRED HexMesh.Cone.Relayer.pull_row
+  ABSENT HexMesh.Cone.Shell.Original.trident_intact
+ROOT FiniteOrbit.allFinite  axioms []
+ROOT FiniteOrbit.signatureCounts  axioms []
+ROOT FiniteOrbit.witnessChecks  axioms []
+ROOT ThinSample.slab  axioms []
+ROOT ThinSample.spanRatio  axioms []
+ROOT LargeRows.positive_determinants  axioms []
+ROOT LargeRows.conjugate  axioms []
+ROOT LargeRows.twelve_rays  axioms []
+ROOT LargeRows.collar_rows  axioms []
+ROOT LargeRows.first_collar  axioms []
+ROOT LargeRows.second_collar  axioms []
+ROOT LargeRows.nested  axioms []

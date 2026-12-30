@@ -1,0 +1,5 @@
+'HexMesh.Cone.Collar.PlainFill.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.PlainFill.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.PlainFill.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.plain651_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.plain544_intact' depends on axioms: [propext, Classical.choice, Quot.sound]

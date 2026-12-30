@@ -1,0 +1,30 @@
+# Local Python environments, build products and editor state
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+# Lake and Lean. Reference logs under lean/bicuboid-formal/evidence are tracked.
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+/lean-deps/
+/lean-run/
+# Locally generated examples
+*.hex
+*.hex.gz
+*.zip
+
+# Precomputed coordinates used in the README cutaway.
+!examples/expanded.hex.gz

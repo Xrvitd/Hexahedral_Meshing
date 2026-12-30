@@ -1,0 +1,2 @@
+'HexMesh.Cone.Shell.Adaptive.slide_acyclic' depends on axioms: [propext]
+'HexMesh.Cone.Shell.Adaptive.slide_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]

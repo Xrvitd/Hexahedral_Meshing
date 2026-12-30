@@ -1,0 +1,426 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Pinned git revisions verified: 9
+422 modules, longest import chain 200
+  1/422      0.970 s      0.969 s  ThinSample
+  2/422      5.774 s      5.773 s  Geometry
+  3/422      6.092 s      6.091 s  LargeRows
+  4/422      7.759 s      1.984 s  FaceLattice
+  5/422      8.095 s      2.321 s  Cone.Poly
+  6/422      9.394 s      1.634 s  Partition
+  7/422      9.693 s      1.597 s  Cone.Check
+  8/422     11.530 s      1.836 s  Cone.Belt.cells
+  9/422     11.550 s      1.857 s  Cone.Sequence
+ 10/422     11.580 s      1.887 s  Cone.Belt.planes
+ 11/422     13.235 s      1.655 s  Cone.Belt.rim
+ 12/422     13.237 s      1.707 s  Cone.Belt.points
+ 13/422     13.411 s      4.016 s  Solid
+ 14/422     14.317 s      2.767 s  Cone.Orientation
+ 15/422     15.452 s      2.041 s  Polytopes
+ 16/422     15.818 s      2.582 s  Cone.Core.cells
+ 17/422     17.278 s      2.960 s  Cone.Core.points
+ 18/422     17.366 s      1.548 s  Cone.Core.rim
+ 19/422     17.703 s      2.251 s  Cone.Real
+ 20/422     19.004 s      1.726 s  Cone.Wing.cells
+ 21/422     19.249 s      6.012 s  Cone.Core.planes
+ 22/422     19.681 s     19.680 s  FiniteOrbit
+ 23/422     20.140 s      2.437 s  Cone.Chord
+ 24/422     20.430 s      3.064 s  Cone.Wing.planes
+ 25/422     20.939 s      1.934 s  Cone.Place
+ 26/422     21.193 s      1.512 s  Cone.Wing.rim
+ 27/422     21.347 s      2.097 s  Cone.Wing.points
+ 28/422     22.032 s      1.602 s  Cone.Checks
+ 29/422     22.333 s      2.192 s  Cone.Transport
+ 30/422     22.433 s      1.494 s  Cone.Core.Data
+ 31/422     22.744 s      1.551 s  Cone.Belt.Data
+ 32/422     22.836 s      1.489 s  Cone.Wing.Data
+ 33/422     24.129 s      1.696 s  Cone.Core.Checks.G00
+ 34/422     24.422 s      2.389 s  Cone.PlainCore.cells
+ 35/422     24.584 s      2.250 s  Cone.Dense
+ 36/422     25.326 s      2.581 s  Cone.Belt.Checks.G00
+ 37/422     26.587 s      2.003 s  Cone.Inside
+ 38/422     27.498 s      4.659 s  Cone.Core.Checks.G01
+ 39/422     28.638 s      2.051 s  Cone.Cover
+ 40/422     30.552 s      1.914 s  Cone.Contact
+ 41/422     31.640 s      7.511 s  Cone.Core.Checks.G02
+ 42/422     32.317 s      7.894 s  Cone.Core.Checks.G03
+ 43/422     33.242 s      2.690 s  Cone.Cut
+ 44/422     35.322 s      9.996 s  Cone.Core.Checks.G04
+ 45/422     35.879 s      2.636 s  Cone.Mesh
+ 46/422     37.801 s     10.302 s  Cone.Core.Checks.G05
+ 47/422     38.589 s      2.709 s  Cone.Projective
+ 48/422     39.790 s      1.989 s  Cone.Outer
+ 49/422     40.658 s      9.018 s  Cone.Core.Checks.G06
+ 50/422     40.890 s      2.300 s  Cone.Change
+ 51/422     41.152 s      8.835 s  Cone.Core.Checks.G07
+ 52/422     42.215 s      2.425 s  Cone.Star
+ 53/422     42.888 s      1.997 s  Cone.MeshChange
+ 54/422     45.955 s      3.066 s  Cone.Volume
+ 55/422     46.774 s     11.452 s  Cone.Core.Checks.G08
+ 56/422     49.445 s      2.670 s  Cone.Corners
+ 57/422     50.900 s      4.945 s  Cone.Order
+ 58/422     51.394 s     10.241 s  Cone.Core.Checks.G10
+ 59/422     52.233 s      2.787 s  Cone.Physical
+ 60/422     52.956 s      2.056 s  Cone.Current
+ 61/422     53.316 s     11.100 s  Cone.Core.Checks.G11
+ 62/422     53.735 s     13.076 s  Cone.Core.Checks.G09
+ 63/422     54.318 s      2.084 s  Cone.PyramidShape
+ 64/422     55.076 s      2.119 s  Cone.Balance
+ 65/422     56.739 s      2.421 s  Cone.Barycentric
+ 66/422     57.679 s      2.602 s  Cone.FluxMesh
+ 67/422     60.133 s      2.454 s  Cone.Envelope
+ 68/422     61.701 s      4.962 s  Cone.Core.Checks.G15
+ 69/422     62.568 s      2.432 s  Cone.Fragment
+ 70/422     64.582 s     10.847 s  Cone.Core.Checks.G14
+ 71/422     64.597 s     13.202 s  Cone.Core.Checks.G12
+ 72/422     65.408 s      2.840 s  Cone.Slip
+ 73/422     66.082 s     12.763 s  Cone.Core.Checks.G13
+ 74/422     67.481 s      2.073 s  Cone.Pattern
+ 75/422     67.796 s      6.094 s  Cone.Core.Checks.G16
+ 76/422     70.462 s      5.879 s  Cone.Core.Checks.G17
+ 77/422     70.507 s      3.025 s  Cone.Meaning
+ 78/422     71.625 s      7.028 s  Cone.Core.Checks.G18
+ 79/422     72.815 s      6.732 s  Cone.Core.Checks.G19
+ 80/422     73.811 s      3.304 s  Cone.Chart
+ 81/422     74.668 s      6.872 s  Cone.Core.Checks.G20
+ 82/422     76.276 s      5.813 s  Cone.Core.Checks.G21
+ 83/422     79.025 s      5.214 s  Cone.Core.Checks.G24
+ 84/422     79.716 s      8.090 s  Cone.Core.Checks.G22
+ 85/422     79.977 s      5.308 s  Cone.Core.Checks.G25
+ 86/422     80.329 s      7.513 s  Cone.Core.Checks.G23
+ 87/422     81.787 s      2.071 s  Cone.Wing.Checks.G00
+ 88/422     82.310 s      2.330 s  Cone.Wing.Checks.G01
+ 89/422     83.141 s      6.864 s  Cone.Core.Checks.G26
+ 90/422     83.978 s      3.649 s  Cone.Wing.Checks.G02
+ 91/422     85.754 s      3.967 s  Cone.Wing.Checks.G03
+ 92/422     86.392 s      4.081 s  Cone.Wing.Checks.G04
+ 93/422     86.547 s      7.521 s  Cone.Core.Checks.G27
+ 94/422     87.603 s      4.462 s  Cone.Wing.Checks.G05
+ 95/422     88.929 s      4.950 s  Cone.Wing.Checks.G06
+ 96/422     91.419 s      5.027 s  Cone.Wing.Checks.G08
+ 97/422     91.580 s      3.976 s  Cone.Wing.Checks.G10
+ 98/422     91.672 s      5.918 s  Cone.Wing.Checks.G07
+ 99/422     92.054 s      5.507 s  Cone.Wing.Checks.G09
+100/422     93.986 s      5.056 s  Cone.Wing.Checks.G11
+101/422     96.281 s      4.861 s  Cone.Wing.Checks.G12
+102/422     97.332 s      5.660 s  Cone.Wing.Checks.G14
+103/422     97.580 s      6.000 s  Cone.Wing.Checks.G13
+104/422     99.308 s      7.254 s  Cone.Wing.Checks.G15
+105/422     99.915 s      2.582 s  Cone.Wing.Checks.G18
+106/422    100.557 s      6.571 s  Cone.Wing.Checks.G16
+107/422    100.631 s      3.051 s  Cone.Wing.Checks.G19
+108/422    101.839 s      2.531 s  Cone.Wing.Checks.G20
+109/422    102.750 s      2.834 s  Cone.Wing.Checks.G21
+110/422    103.112 s      2.554 s  Cone.Wing.Checks.G22
+111/422    103.522 s      2.891 s  Cone.Wing.Checks.G23
+112/422    104.346 s      1.233 s  Cone.Belt.Checked
+113/422    104.866 s      8.584 s  Cone.Wing.Checks.G17
+114/422    105.195 s      3.355 s  Cone.Wing.Checks.G24
+115/422    105.509 s      1.986 s  Cone.Belt.Ports
+116/422    106.133 s      1.266 s  Cone.Core.Checked
+117/422    106.371 s      2.024 s  Cone.Bricks
+118/422    106.793 s      4.043 s  Cone.Wing.Checks.G25
+119/422    107.427 s      2.232 s  Cone.Core.Ports
+120/422    108.061 s      1.267 s  Cone.Wing.Checked
+121/422    108.526 s      2.154 s  Cone.PolarCube
+122/422    108.632 s      2.499 s  Cone.Radial
+123/422    110.468 s      4.958 s  Cone.Wing.Ports
+124/422    110.638 s      2.577 s  Cone.PlainCore.points
+125/422    111.232 s      2.706 s  Cone.CubeMinors
+126/422    111.520 s      2.888 s  Cone.EdgeLengths
+127/422    112.061 s      1.420 s  Cone.PlainCore.rim
+128/422    112.580 s      5.152 s  Cone.PlainCore.planes
+129/422    113.214 s      1.694 s  Cone.ColumnProduct
+130/422    113.803 s      1.741 s  Cone.Panel
+131/422    113.822 s      1.242 s  Cone.PlainCore.Data
+132/422    115.141 s      4.673 s  Cone.Local
+133/422    115.293 s      1.471 s  Cone.PlainCore.Checks.G00
+134/422    115.607 s      2.392 s  Cone.ScaledBound
+135/422    117.562 s      1.954 s  Cone.ShapeColumns
+136/422    117.695 s      3.892 s  Relayer
+137/422    118.487 s      3.345 s  Cone.Hinge
+138/422    119.522 s      1.960 s  Cone.ShapeWeights
+139/422    119.664 s      4.371 s  Cone.PlainCore.Checks.G01
+140/422    120.239 s      1.752 s  Cone.Shell
+141/422    121.740 s      2.217 s  Cone.ShapeAdj
+142/422    122.704 s      2.465 s  Cone.Sides
+143/422    123.875 s      2.132 s  Cone.ShapeCubic
+144/422    125.168 s      7.473 s  Cone.PlainCore.Checks.G02
+145/422    125.325 s      2.620 s  Cone.Around
+146/422    125.413 s     14.180 s  Cone.CubeMiddle
+147/422    126.118 s      6.453 s  Cone.PlainCore.Checks.G03
+148/422    126.156 s      2.281 s  Cone.ShapeBound
+149/422    127.241 s      1.916 s  Cone.Coupling
+150/422    127.343 s      1.929 s  Cone.ElementMap
+151/422    128.631 s      2.474 s  Cone.ShapeBox
+152/422    129.035 s      1.692 s  Cone.Forest
+153/422    129.488 s      2.247 s  Cone.Assignment
+154/422    131.421 s      1.932 s  Cone.Coning
+155/422    132.108 s      6.939 s  Cone.PlainCore.Checks.G04
+156/422    133.068 s      1.647 s  Cone.Boundary
+157/422    133.903 s      1.795 s  Cone.Straight
+158/422    133.905 s      5.273 s  Cone.Sector
+159/422    135.402 s      2.334 s  Cone.Compatibility
+160/422    135.848 s      1.944 s  Cone.Choices
+161/422    135.958 s      9.839 s  Cone.PlainCore.Checks.G05
+162/422    135.998 s      2.093 s  Cone.TwoOrders
+163/422    137.422 s      2.020 s  Cone.Convex
+164/422    137.667 s      1.819 s  Cone.RatioTest
+165/422    138.199 s      2.200 s  Cone.SecantWalk
+166/422    139.508 s      1.841 s  Cone.Adaptive
+167/422    140.460 s     11.425 s  Cone.PlainCore.Checks.G06
+168/422    140.885 s      2.686 s  Cone.Closest
+169/422    142.362 s      2.854 s  Cone.Span
+170/422    143.046 s      2.161 s  Cone.WallSteps
+171/422    144.965 s      9.007 s  Cone.PlainCore.Checks.G07
+172/422    145.600 s      3.237 s  Cone.Box
+173/422    145.863 s      8.441 s  Cone.PlainCore.Checks.G08
+174/422    147.482 s      1.881 s  Cone.Wrap
+175/422    149.295 s      1.813 s  Cone.Rise
+176/422    151.188 s     10.727 s  Cone.PlainCore.Checks.G09
+177/422    151.746 s      2.450 s  Cone.Ready
+178/422    153.758 s      2.012 s  Cone.Layer
+179/422    156.182 s     10.318 s  Cone.PlainCore.Checks.G11
+180/422    156.487 s      2.728 s  Cone.Shutter
+181/422    158.519 s     13.554 s  Cone.PlainCore.Checks.G10
+182/422    159.410 s      2.923 s  Cone.Canopy
+183/422    160.434 s      1.914 s  Cone.Rail
+184/422    162.056 s      2.646 s  Cone.PlaneSide
+185/422    163.589 s      3.155 s  Cone.Patch
+186/422    163.817 s     12.628 s  Cone.PlainCore.Checks.G12
+187/422    164.056 s      1.999 s  Cone.Deck
+188/422    165.860 s      2.270 s  Cone.Fan
+189/422    166.494 s      2.438 s  Cone.TwoEnds
+190/422    168.790 s      2.929 s  Cone.Loop
+191/422    170.771 s      4.275 s  Cone.Normalize
+192/422    171.242 s     15.059 s  Cone.PlainCore.Checks.G13
+193/422    172.693 s      3.901 s  Cone.RimRun
+194/422    174.071 s      3.300 s  Cone.Light
+195/422    175.325 s      2.631 s  Cone.Flight
+196/422    176.828 s      2.756 s  Cone.Tune
+197/422    177.671 s      2.345 s  Cone.TwoStep
+198/422    178.839 s     15.022 s  Cone.PlainCore.Checks.G14
+199/422    180.037 s      3.208 s  Cone.Distance
+200/422    181.054 s      3.383 s  Cone.Coordinates
+201/422    182.392 s      2.355 s  Cone.Motion
+202/422    182.568 s      3.724 s  Cone.PlainCore.Checks.G16
+203/422    183.975 s      2.920 s  Cone.Back
+204/422    184.122 s     12.880 s  Cone.PlainCore.Checks.G15
+205/422    185.783 s      3.390 s  Cone.Mantle
+206/422    187.665 s      3.689 s  Cone.Tiny
+207/422    187.800 s      5.231 s  Cone.PlainCore.Checks.G17
+208/422    188.714 s     45.668 s  Cone.ParamCube
+209/422    189.367 s      3.583 s  Cone.Pull
+210/422    189.523 s      5.401 s  Cone.PlainCore.Checks.G18
+211/422    190.801 s      3.135 s  Cone.PowerCheck
+212/422    191.074 s      2.359 s  Cone.PhysicalMap
+213/422    192.799 s      3.429 s  Cone.Twin
+214/422    193.493 s      2.692 s  Cone.Layout
+215/422    193.741 s      5.941 s  Cone.PlainCore.Checks.G19
+216/422    195.069 s      2.269 s  Cone.Stacks
+217/422    195.781 s      6.257 s  Cone.PlainCore.Checks.G20
+218/422    197.441 s      3.946 s  Cone.LayoutDet
+219/422    198.098 s      3.028 s  Cone.Glide
+220/422    200.955 s      2.857 s  Cone.GlideCap
+221/422    201.143 s      3.701 s  Cone.LayoutPos
+222/422    202.892 s      9.149 s  Cone.Margin01
+223/422    204.838 s      3.882 s  Cone.Beam
+224/422    205.448 s      9.666 s  Cone.Margin10
+225/422    207.823 s      2.984 s  Cone.Strides
+226/422    208.824 s     17.749 s  Cone.Margin00
+227/422    210.877 s      3.053 s  Cone.Motor
+228/422    212.993 s      2.116 s  Cone.Charting
+229/422    215.304 s      6.480 s  Cone.Poles
+230/422    215.491 s      2.497 s  Cone.Rotate
+231/422    216.845 s     15.702 s  Cone.Margin11
+232/422    217.600 s      2.109 s  Cone.FaceChoice
+233/422    219.615 s      4.310 s  Cone.PlainCore.Checks.G21
+234/422    220.001 s      2.401 s  Cone.Compass
+235/422    220.765 s      3.919 s  Cone.PlainCore.Checks.G22
+236/422    221.839 s     18.946 s  Cone.Margin20
+237/422    222.544 s      2.543 s  Cone.Ferry
+238/422    223.012 s     17.563 s  Cone.Margin21
+239/422    223.836 s      4.220 s  Cone.PlainCore.Checks.G23
+240/422    224.765 s      2.220 s  Cone.Follow
+241/422    225.298 s      2.285 s  Cone.SweepBlocks
+242/422    225.716 s      4.950 s  Cone.PlainCore.Checks.G24
+243/422    226.170 s      4.330 s  Cone.PlainCore.Checks.G25
+244/422    227.227 s      2.462 s  Cone.Sync
+245/422    227.464 s      2.166 s  Cone.Healing
+246/422    227.816 s      3.977 s  Cone.PlainCore.Checks.G26
+247/422    229.649 s      2.182 s  Cone.Seams
+248/422    229.707 s      3.990 s  Cone.PlainCore.Checks.G27
+249/422    229.826 s      2.598 s  Cone.Triple
+250/422    230.604 s      4.434 s  Cone.PlainCore.Checks.G28
+251/422    232.250 s      2.424 s  Cone.Ruling
+252/422    232.983 s      5.167 s  Cone.PlainCore.Checks.G29
+253/422    233.201 s      3.551 s  Cone.Tight
+254/422    233.201 s      2.597 s  Cone.PlainCore.Ports
+255/422    233.503 s      3.795 s  Cone.ShapeThickness
+256/422    234.353 s      2.102 s  Cone.Strut
+257/422    234.375 s      1.391 s  Cone.PlainCore.Checked
+258/422    236.745 s      2.391 s  Cone.Parallel
+259/422    238.630 s      1.885 s  Cone.Plate
+260/422    239.757 s      5.382 s  Cone.PlainPairs
+261/422    240.792 s      2.161 s  Cone.Halves
+262/422    242.510 s      1.717 s  Cone.Rays
+263/422    244.454 s      1.944 s  Cone.RingRays
+264/422    246.434 s      1.979 s  Cone.Shadow
+265/422    248.034 s      1.599 s  Cone.Locked
+266/422    249.363 s      1.329 s  Cone.Spokes
+267/422    250.759 s      1.395 s  Cone.Invariant
+268/422    252.433 s      1.674 s  Cone.Rigidity
+269/422    254.266 s      1.832 s  Cone.Cotransfer
+270/422    255.964 s      1.698 s  Cone.Collapse
+271/422    258.170 s      2.205 s  Cone.Area
+272/422    259.880 s      1.710 s  Cone.Warp
+273/422    261.453 s      1.572 s  Cone.Barrier
+274/422    263.274 s      1.821 s  Cone.OneAxis
+275/422    265.300 s      2.025 s  Cone.Ahead
+276/422    267.003 s      1.702 s  Cone.Dispatch
+277/422    270.213 s      3.210 s  Cone.Focused
+278/422    272.190 s      1.976 s  Cone.Looking
+279/422    273.958 s      1.768 s  Cone.Rising
+280/422    276.236 s      2.277 s  Cone.ChainMesh
+281/422    278.576 s      2.339 s  Cone.Directed
+282/422    280.864 s      2.288 s  Cone.Slide
+283/422    283.190 s      2.326 s  Cone.Slopes
+284/422    285.744 s      2.554 s  Cone.Align
+285/422    287.788 s      2.043 s  Cone.Equator
+286/422    290.738 s      2.950 s  Cone.Crossing
+287/422    292.751 s      2.012 s  Cone.Swatch
+288/422    294.648 s      1.897 s  Cone.Fork
+289/422    296.712 s      2.064 s  Cone.TwinSweep
+290/422    299.356 s      2.643 s  Cone.Flap
+291/422    299.685 s      2.972 s  Cone.LowFan
+292/422    301.324 s      1.967 s  Cone.FlapSolid
+293/422    301.579 s      1.894 s  Cone.LowAim
+294/422    303.759 s      2.180 s  Cone.LowMove
+295/422    304.021 s      2.697 s  Cone.FlapRim
+296/422    306.047 s      2.026 s  Cone.FlapCover
+297/422    306.373 s      2.614 s  Cone.United
+298/422    307.872 s      1.824 s  Cone.FlapPort
+299/422    309.115 s      2.742 s  Cone.Shared
+300/422    310.882 s      1.766 s  Cone.Circulation
+301/422    312.922 s      2.040 s  Cone.FlexRing
+302/422    314.921 s      1.999 s  Cone.ParallelQuad
+303/422    316.766 s      1.844 s  Cone.FlatCycle
+304/422    318.499 s      1.733 s  Cone.RimLight
+305/422    320.789 s      2.290 s  Cone.RimChart
+306/422    322.514 s      1.724 s  Cone.Sight
+307/422    324.885 s      2.371 s  Cone.Drift
+308/422    327.728 s      2.842 s  Cone.DriftPlanes
+309/422    329.653 s      1.925 s  Cone.DriftMotion
+310/422    331.747 s      2.093 s  Cone.DriftLayer
+311/422    334.093 s      2.345 s  Cone.DriftFrame
+312/422    337.317 s      3.224 s  Cone.DriftBound
+313/422    339.438 s      2.120 s  Cone.Crown
+314/422    341.624 s      2.185 s  Cone.CrownMove
+315/422    344.313 s      2.689 s  Cone.CrownAim
+316/422    346.765 s      2.451 s  Cone.CrownSides
+317/422    349.085 s      2.320 s  Cone.CrownJoin
+318/422    351.813 s      2.728 s  Cone.CrownRatio
+319/422    355.513 s      3.699 s  Cone.CrownBound
+320/422    356.873 s      5.059 s  Cone.PlainBound
+321/422    357.963 s      2.449 s  Cone.ConeTest
+322/422    360.171 s      3.298 s  PlainAudit
+323/422    360.376 s      2.414 s  Cone.ConeGate
+324/422    362.449 s      2.072 s  Cone.ConeEdge
+325/422    364.575 s      2.126 s  Cone.Lens
+326/422    366.636 s      2.059 s  Cone.LensCap
+327/422    369.035 s      2.398 s  Cone.LensView
+328/422    371.938 s      2.903 s  Cone.LensMove
+329/422    374.936 s      2.997 s  Cone.LensLow
+330/422    376.971 s      2.035 s  Cone.HingeMark
+331/422    379.002 s      2.031 s  Cone.HingeRay
+332/422    381.059 s      2.056 s  Cone.CornerLight
+333/422    383.001 s      1.940 s  Cone.CornerAim
+334/422    385.147 s      2.145 s  Cone.LastAxis
+335/422    387.269 s      2.121 s  Cone.CornerMesh
+336/422    389.224 s      1.955 s  Cone.CornerFlow
+337/422    392.782 s      3.557 s  Cone.CornerBound
+338/422    394.586 s      1.804 s  Cone.AllJoin
+339/422    396.608 s      2.022 s  Cone.Bars
+340/422    398.587 s      1.978 s  Cone.BarLight
+341/422    400.804 s      2.216 s  Cone.BarAngle
+342/422    402.812 s      2.007 s  Cone.BarFlow
+343/422    406.310 s      3.498 s  Cone.BarBound
+344/422    409.222 s      2.912 s  Cone.SkewBar
+345/422    411.594 s      2.370 s  Cone.Ledge
+346/422    413.893 s      2.298 s  Cone.LedgeSide
+347/422    415.940 s      2.047 s  Cone.Guides
+348/422    418.291 s      2.350 s  Cone.GuideRay
+349/422    420.891 s      2.600 s  Cone.Landing
+350/422    423.124 s      2.232 s  Cone.LedgeLight
+351/422    425.399 s      2.274 s  Cone.LedgeRoute
+352/422    427.566 s      2.166 s  Cone.FlapRoute
+353/422    430.104 s      2.538 s  Cone.PortJoin
+354/422    433.522 s      3.417 s  Cone.PortMesh
+355/422    436.646 s      3.124 s  Cone.TriLift
+356/422    437.330 s      3.808 s  Cone.PortBound
+357/422    439.329 s      2.682 s  Cone.TriReady
+358/422    440.356 s      3.026 s  Cone.QualityBound
+359/422    442.435 s      3.106 s  Cone.TriCap
+360/422    443.174 s      2.817 s  Cone.ShapeWall
+361/422    443.862 s      3.505 s  Cone.ThreeRatios
+362/422    445.256 s      2.820 s  Cone.TriSolid
+363/422    447.483 s      3.621 s  Cone.SingleDial
+364/422    448.926 s      3.670 s  Cone.TriTune
+365/422    450.456 s      7.282 s  CornerFloor
+366/422    450.602 s      3.118 s  Cone.SingleBound
+367/422    451.617 s      2.691 s  Cone.TriSigns
+368/422    453.073 s      2.471 s  Cone.NetLedger
+369/422    455.288 s      3.670 s  Cone.TriWest
+370/422    455.364 s      3.746 s  Cone.TriBottom
+371/422    455.610 s      2.537 s  Cone.NetPair
+372/422    455.831 s     12.656 s  Cone.ShapePrism
+373/422    457.585 s      2.296 s  Cone.TriEdge
+374/422    458.498 s      2.888 s  Cone.NetCircuit
+375/422    460.824 s      3.239 s  Cone.TriFront
+376/422    461.701 s      3.202 s  Cone.NetBound
+377/422    464.282 s      2.577 s  Cone.TriPattern
+378/422    464.311 s      8.480 s  Cone.ShapeGap
+379/422    464.781 s      3.956 s  Cone.TriRoof
+380/422    465.631 s      3.926 s  Cone.FoldSum
+381/422    466.503 s      2.218 s  Cone.TriSeven
+382/422    468.243 s      3.462 s  Cone.TriHinge
+383/422    468.754 s      3.122 s  Cone.FoldChart
+384/422    470.743 s      2.499 s  Cone.TriChain
+385/422    471.372 s      2.618 s  Cone.FoldWeights
+386/422    473.211 s      2.468 s  Cone.TriBaseChart
+387/422    474.309 s      2.936 s  Cone.FoldFill
+388/422    476.281 s      3.070 s  Cone.TriCharts
+389/422    477.069 s      2.759 s  Cone.FoldBound
+390/422    478.697 s      2.416 s  Cone.TriGate
+391/422    479.715 s      2.646 s  Cone.FoldNet
+392/422    480.659 s      1.961 s  Cone.TriDuo
+393/422    482.315 s      2.599 s  Cone.FoldTabs
+394/422    483.088 s      2.429 s  Cone.TriRun
+395/422    485.207 s      2.118 s  Cone.TriSeam
+396/422    485.482 s      3.166 s  Cone.FoldSix
+397/422    487.578 s      2.371 s  Cone.TriRefund
+398/422    488.230 s      2.748 s  Cone.BridgeLaw
+399/422    490.166 s      2.587 s  Cone.TriLights
+400/422    490.452 s      2.222 s  Cone.BridgeFrame
+401/422    492.481 s      2.314 s  Cone.TriJoin
+402/422    492.924 s      2.471 s  Cone.BridgeCharts
+403/422    494.704 s      2.222 s  Cone.TriMesh
+404/422    495.218 s      2.294 s  Cone.BridgeFaces
+405/422    497.684 s      2.465 s  Cone.BridgeMatch
+406/422    499.121 s      4.417 s  Cone.TriBound
+407/422    500.659 s      2.974 s  Cone.BridgeJoin
+408/422    504.755 s      5.633 s  Cone.TriSingle
+409/422    506.785 s      6.125 s  Cone.BridgeVolumes
+410/422    515.935 s     16.809 s  Reading
+411/422    523.868 s     17.080 s  Cone.BridgePoles
+412/422    525.147 s     26.025 s  Bridge
+413/422    527.717 s      3.846 s  Cone.BridgeWindow
+414/422    530.570 s      2.852 s  Cone.BridgeBound
+415/422    534.205 s      3.634 s  Cone.FoldTriple
+416/422    538.515 s      4.310 s  Cone.FoldDouble
+417/422    540.845 s      2.329 s  Cone.FoldRing
+418/422    543.127 s      2.281 s  Cone.PoleOrbit
+419/422    545.252 s      2.125 s  Cone.StrandSum
+420/422    547.566 s      2.314 s  Cone.StrandBound
+421/422    549.915 s      2.348 s  Cone.StrandFour
+422/422    656.808 s    106.892 s  Cone
+PASS 422 modules, wall time 656.815 s

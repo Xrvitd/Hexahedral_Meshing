@@ -1,0 +1,44 @@
+'HexMesh.Cone.Collar.Window.all_forward' does not depend on any axioms
+'HexMesh.Cone.Collar.Window.three_direct' does not depend on any axioms
+'HexMesh.Cone.Collar.Window.rawPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.twoCores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.paired_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.common_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED HexMesh.Cone.Collar.Window.rawPairs   axioms [propext, Classical.choice, Quot.sound]
+  uses HexMesh.Cone.Axes.cross
+  uses HexMesh.Cone.Shell.Adaptive.weights
+  uses HexMesh.Cone.Axes.pairedFull
+  uses HexMesh.Cone.Shell.Adaptive.Plain.project
+CHECKED HexMesh.Cone.Shell.Original.plain544_intact   axioms [propext, Classical.choice, Quot.sound]
+  uses HexMesh.Cone.Axes.cross
+  uses HexMesh.Cone.Shell.Adaptive.weights
+  uses HexMesh.Cone.Axes.pairedFull
+  uses HexMesh.Cone.Shell.Adaptive.Plain.project
+CHECKED HexMesh.Cone.Shell.Original.trident_intact   axioms [propext, Classical.choice, Quot.sound]
+  uses HexMesh.Cone.Axes.cross
+  uses HexMesh.Cone.Shell.Adaptive.weights
+  uses HexMesh.Cone.Collar.Window.triCore
+  uses HexMesh.Cone.Collar.Window.tridentJoin
+  uses HexMesh.Cone.Shell.Original.quality_finish
+CHECKED HexMesh.Cone.Collar.Window.twoCores   axioms [propext, Classical.choice, Quot.sound]
+  uses HexMesh.Cone.Axes.cross
+  uses HexMesh.Cone.Shell.Adaptive.weights
+  uses HexMesh.Cone.Axes.pairedFull
+  uses HexMesh.Cone.Shell.Adaptive.Plain.project
+  uses HexMesh.Cone.Collar.Window.triCore
+  uses HexMesh.Cone.Collar.Window.tridentJoin
+CHECKED HexMesh.Cone.Collar.Window.paired_shells   axioms [propext, Classical.choice, Quot.sound]
+  uses HexMesh.Cone.Axes.cross
+  uses HexMesh.Cone.Shell.Adaptive.weights
+  uses HexMesh.Cone.Axes.pairedFull
+  uses HexMesh.Cone.Shell.Adaptive.Plain.project
+  uses HexMesh.Cone.Collar.Window.triCore
+  uses HexMesh.Cone.Collar.Window.tridentJoin
+CHECKED HexMesh.Cone.Shell.Original.common_bounds   axioms [propext, Classical.choice, Quot.sound]
+  uses HexMesh.Cone.Axes.cross
+  uses HexMesh.Cone.Shell.Adaptive.weights
+  uses HexMesh.Cone.Axes.pairedFull
+  uses HexMesh.Cone.Shell.Adaptive.Plain.project
+  uses HexMesh.Cone.Collar.Window.triCore
+  uses HexMesh.Cone.Collar.Window.tridentJoin
+  uses HexMesh.Cone.Shell.Original.quality_finish

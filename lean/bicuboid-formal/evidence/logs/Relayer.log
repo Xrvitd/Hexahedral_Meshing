@@ -1,0 +1,8 @@
+'HexMesh.Cone.Relayer.on_new_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.pull_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.moved_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.pull_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.carry_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Relayer.relayer' depends on axioms: [propext, Classical.choice, Quot.sound]

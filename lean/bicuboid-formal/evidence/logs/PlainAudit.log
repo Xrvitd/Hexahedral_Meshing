@@ -1,0 +1,6 @@
+PASS HexMesh.Cone.Shell.Original.plain544_intact. Checked the full 117-cell insert, 58-cell construction, and five independent pairs. Listed reductions absent. Axioms [propext,
+ Classical.choice,
+ Quot.sound].
+PASS HexMesh.Cone.Shell.Original.plain651_intact. Checked the full 117-cell insert, 58-cell construction, and five independent pairs. Listed reductions absent. Axioms [propext,
+ Classical.choice,
+ Quot.sound].

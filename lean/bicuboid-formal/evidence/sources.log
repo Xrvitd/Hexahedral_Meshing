@@ -1,0 +1,27 @@
+Verified 422 local modules and 20 direct external imports
+Source settings {'maxHeartbeats': 350, 'maxRecDepth': 315}
+Proof marker scan passed. Explicit decide +kernel sites 2572
+Only run_elab sites Bridge, PlainAudit
+Additional 544 modules needed by Bridge 39
+Separate dependency audit ['PlainAudit']
+Import closure including Cone.TriBound 328
+Import closure including Cone.PlainBound 288
+Import closure including Bridge 368
+Import closure including Reading 329
+Import closure including Cone 374
+Import closure including PlainAudit 289
+Import closure including CornerFloor 313
+Import closure including FiniteOrbit 1
+Import closure including LargeRows 1
+Import closure including Relayer 23
+Import closure including ThinSample 1
+Pinned HEAD, clean tracked checkout mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Pinned HEAD, clean tracked checkout plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+Pinned HEAD, clean tracked checkout LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+Pinned HEAD, clean tracked checkout importGraph d768126816be17600904726ca7976b185786e6b9
+Pinned HEAD, clean tracked checkout proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+Pinned HEAD, clean tracked checkout aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Pinned HEAD, clean tracked checkout Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+Pinned HEAD, clean tracked checkout batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Pinned HEAD, clean tracked checkout Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+PASS source checks

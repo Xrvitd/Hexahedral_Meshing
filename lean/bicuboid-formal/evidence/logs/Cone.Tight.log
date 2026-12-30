@@ -1,0 +1,2 @@
+'HexMesh.Cone.Axes.paired_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Sheet.tight' depends on axioms: [propext, Classical.choice, Quot.sound]

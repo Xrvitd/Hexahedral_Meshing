@@ -1,0 +1,3 @@
+'HexMesh.Cone.Shell.Original.tripleSeven_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.tripleSevenAlt_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.tripleEight_intact' depends on axioms: [propext, Classical.choice, Quot.sound]

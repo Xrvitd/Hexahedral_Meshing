@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use the construction or proof, please cite the accompanying manuscript."
+type: software
+title: "Hexahedral meshing of convex bicuboids"
+authors:
+  - name: "Hexahedral_Meshing contributors"
+repository-code: "https://github.com/Xrvitd/Hexahedral_Meshing"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Every Convex Bicuboid Admits a Geometric Hex Mesh"
+  authors:
+    - family-names: Lin
+      given-names: Hongyang
+    - family-names: Xu
+      given-names: Rui
+  url: "https://github.com/Xrvitd/Hexahedral_Meshing/blob/main/HexahedronMeshProofPaper.pdf"

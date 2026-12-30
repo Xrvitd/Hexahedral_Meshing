@@ -1,0 +1,205 @@
+structure HexMesh.Cone.Shell.Original.Embedded (p : Shell.Positions) (Ω : Set HexMesh.Space) : Prop
+number of parameters: 2
+fields:
+  HexMesh.Cone.Shell.Original.Embedded.skin : frontier Ω = ⋃ i, Shell.Original.surface p i
+  HexMesh.Cone.Shell.Original.Embedded.meet : ∀ (i j : Shell.Face),
+      i ≠ j →
+        Shell.Original.surface p i ∩ Shell.Original.surface p j =
+          (convexHull ℝ) (p '' ((Shell.Original.face i).ids ∩ (Shell.Original.face j).ids))
+  HexMesh.Cone.Shell.Original.Embedded.extreme : ∀ (i j : Shell.Face),
+      i ≠ j → IsExtreme ℝ (Shell.Original.surface p i) (Shell.Original.surface p i ∩ Shell.Original.surface p j)
+  HexMesh.Cone.Shell.Original.Embedded.proper : ∀ (i j : Shell.Face),
+      i ≠ j → ∃ q ∈ Shell.Original.surface p i, q ∉ Shell.Original.surface p j
+constructor:
+  HexMesh.Cone.Shell.Original.Embedded.mk {p : Shell.Positions} {Ω : Set HexMesh.Space}
+    (skin : frontier Ω = ⋃ i, Shell.Original.surface p i)
+    (meet :
+      ∀ (i j : Shell.Face),
+        i ≠ j →
+          Shell.Original.surface p i ∩ Shell.Original.surface p j =
+            (convexHull ℝ) (p '' ((Shell.Original.face i).ids ∩ (Shell.Original.face j).ids)))
+    (extreme :
+      ∀ (i j : Shell.Face),
+        i ≠ j → IsExtreme ℝ (Shell.Original.surface p i) (Shell.Original.surface p i ∩ Shell.Original.surface p j))
+    (proper : ∀ (i j : Shell.Face), i ≠ j → ∃ q ∈ Shell.Original.surface p i, q ∉ Shell.Original.surface p j) :
+    Shell.Original.Embedded p Ω
+structure HexMesh.Cone.Shell.Original.Regular (p : Shell.Positions) (o : HexMesh.Space) (i : Shell.Face) : Prop
+number of parameters: 3
+fields:
+  HexMesh.Cone.Shell.Original.Regular.full : AffineIndependent ℝ
+      ![p (Shell.Original.face i).a, p (Shell.Original.face i).b, p (Shell.Original.face i).d, o]
+  HexMesh.Cone.Shell.Original.Regular.diagonal : (openSegment ℝ (p (Shell.Original.face i).a)
+          (p (Shell.Original.face i).c) ∩
+        openSegment ℝ (p (Shell.Original.face i).b) (p (Shell.Original.face i).d)).Nonempty
+constructor:
+  HexMesh.Cone.Shell.Original.Regular.mk {p : Shell.Positions} {o : HexMesh.Space} {i : Shell.Face}
+    (full :
+      AffineIndependent ℝ ![p (Shell.Original.face i).a, p (Shell.Original.face i).b, p (Shell.Original.face i).d, o])
+    (diagonal :
+      (openSegment ℝ (p (Shell.Original.face i).a) (p (Shell.Original.face i).c) ∩
+          openSegment ℝ (p (Shell.Original.face i).b) (p (Shell.Original.face i).d)).Nonempty) :
+    Shell.Original.Regular p o i
+def HexMesh.Cone.Realizes : ℕ → (Test → ℤ) → Prop :=
+fun n g => ∃ b, ∀ (e : Test), ∑ i, (b i).fire e = g e
+structure HexMesh.Cone.Mesh {I : Type} (v : I → HexMesh.Corner → HexMesh.Space) (K : Set HexMesh.Space) : Prop
+number of parameters: 3
+fields:
+  HexMesh.Cone.Mesh.cover : K = ⋃ i, HexMesh.body (v i)
+  HexMesh.Cone.Mesh.solid : ∀ (i : I), (interior (HexMesh.body (v i))).Nonempty
+  HexMesh.Cone.Mesh.corners : ∀ (i : I), Function.Injective (v i)
+  HexMesh.Cone.Mesh.vertices : ∀ (i : I), Set.extremePoints ℝ (HexMesh.body (v i)) = Set.range (v i)
+  HexMesh.Cone.Mesh.faces : ∀ (i : I) (F : Set HexMesh.Space),
+      HexMesh.Cut (HexMesh.body (v i)) F ↔ ∃ P, HexMesh.Subcube P ∧ HexMesh.part (v i) P = F
+  HexMesh.Cone.Mesh.trace : ∀ (i : I) (P : HexMesh.Corner → Prop),
+      HexMesh.Subcube P → ∀ (c : HexMesh.Corner), v i c ∈ HexMesh.part (v i) P ↔ P c
+  HexMesh.Cone.Mesh.separate : ∀ (i j : I),
+      i ≠ j → Disjoint (interior (HexMesh.body (v i))) (interior (HexMesh.body (v j)))
+  HexMesh.Cone.Mesh.contact : ∀ (i j : I), HexMesh.Cut (HexMesh.body (v i)) (HexMesh.body (v i) ∩ HexMesh.body (v j))
+constructor:
+  HexMesh.Cone.Mesh.mk {I : Type} {v : I → HexMesh.Corner → HexMesh.Space} {K : Set HexMesh.Space}
+    (cover : K = ⋃ i, HexMesh.body (v i)) (solid : ∀ (i : I), (interior (HexMesh.body (v i))).Nonempty)
+    (corners : ∀ (i : I), Function.Injective (v i))
+    (vertices : ∀ (i : I), Set.extremePoints ℝ (HexMesh.body (v i)) = Set.range (v i))
+    (faces :
+      ∀ (i : I) (F : Set HexMesh.Space),
+        HexMesh.Cut (HexMesh.body (v i)) F ↔ ∃ P, HexMesh.Subcube P ∧ HexMesh.part (v i) P = F)
+    (trace :
+      ∀ (i : I) (P : HexMesh.Corner → Prop),
+        HexMesh.Subcube P → ∀ (c : HexMesh.Corner), v i c ∈ HexMesh.part (v i) P ↔ P c)
+    (separate : ∀ (i j : I), i ≠ j → Disjoint (interior (HexMesh.body (v i))) (interior (HexMesh.body (v j))))
+    (contact : ∀ (i j : I), HexMesh.Cut (HexMesh.body (v i)) (HexMesh.body (v i) ∩ HexMesh.body (v j))) : Mesh v K
+def HexMesh.Cone.Trilinear.RegularQ1 : (HexMesh.Corner → HexMesh.Space) → Prop :=
+fun w => ∃ r, ∀ x ∈ Set.Icc 0 1, ∀ y ∈ Set.Icc 0 1, ∀ z ∈ Set.Icc 0 1, 0 < r * Trilinear.jacobian w x y z
+def HexMesh.Cone.Trilinear.HomeomorphicQ1 : (HexMesh.Corner → HexMesh.Space) → Prop :=
+fun v => ∃ g, ∀ (t : ↑Trilinear.cube), g t = Trilinear.element v t
+def HexMesh.Cone.Shell.Original.SoundMesh : Shell.Positions → Set HexMesh.Space → ℕ → Prop :=
+fun p Ω n =>
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        (∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin n), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+HexMesh.Cone.Shell.Original.trident_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 496,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          (∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+            ∀ (i : Fin n), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+HexMesh.Cone.Shell.Original.common_bounds {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  Shell.Original.SoundMesh p Ω 875 ∧
+    (∃ n ≤ 544, Shell.Original.SoundMesh p Ω n) ∧ ∃ n ≤ 496, Shell.Original.SoundMesh p Ω n
+HexMesh.Cone.Shell.Original.quality_finish {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space} {n : ℕ}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (v : Realizes n (Shell.outside p o)) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        (∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin n), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+HexMesh.Cone.Collar.Window.twoCores {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (v : Collar.Window.Vista p o Ω) (top : Shell.Adaptive.Same p 0 1) (mid : Shell.Adaptive.Same p 4 5)
+  (low : Shell.Adaptive.Same p 6 7) (a : Collar.Advance p) (r : Collar.Window.CanAim p) :
+  Realizes 524 (Shell.outside p o) ∧ Realizes 476 (Shell.outside p o)
+HexMesh.Cone.Collar.Window.paired_shells {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (d : Collar.Heading p o Ω) (v : Collar.Window.Vista p o Ω) (can : Collar.Window.CanAim p) :
+  Realizes 419 (Shell.outside p o) ∨ Realizes 544 (Shell.outside p o) ∧ Realizes 496 (Shell.outside p o)
+HexMesh.Cone.Shell.Original.linkedTwo_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Stack o 2 p q) {m : Sweep.Net.Marking}
+  (check : m.Circuit Sweep.Net.linked q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 496) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 496), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+HexMesh.Cone.Paper.common_point_iff (p q : Shape) (ha : p.A = q.A) (hb : p.B = q.B) : Paper.joint p q ↔ p.b = q.b
+HexMesh.Cone.Paper.agreement (p q : Shape) (ha : p.A = q.A) (hb : p.B = q.B) (e : Paper.joint p q) (t : ℝ) :
+  Paper.tick p t = Paper.tick q t
+def HexMesh.Cone.Trilinear.Shape.Cols.condition : Trilinear.Shape.Cols → ℝ :=
+fun p => p.fro * p.co.fro / (3 * |p.volume|)
+def HexMesh.Cone.Trilinear.Shape.Cols.floorValue : HexMesh.Space → HexMesh.Space → ℝ :=
+fun a b => (1 + (Trilinear.euclid a ^ 2 + Trilinear.euclid b ^ 2) / Trilinear.euclid (Trilinear.Shape.cross a b)) / 3
+def HexMesh.Cone.Trilinear.Shape.Cols.hasFace : Trilinear.Shape.Cols → HexMesh.Space → HexMesh.Space → Prop :=
+fun p a b =>
+  have oriented := fun x y =>
+    Trilinear.Shape.Cols.signedEdge x a ∧ Trilinear.Shape.Cols.signedEdge y b ∨
+      Trilinear.Shape.Cols.signedEdge x b ∧ Trilinear.Shape.Cols.signedEdge y a;
+  oriented p.a p.b ∨ oriented p.b p.c ∨ oriented p.c p.a
+HexMesh.Cone.Trilinear.Shape.Cols.bound_at_face (p : Trilinear.Shape.Cols) {a b : HexMesh.Space} (nz : p.volume ≠ 0)
+  (h : p.hasFace a b) : Trilinear.Shape.Cols.floorValue a b ≤ p.condition
+HexMesh.Cone.Trilinear.Shape.Cols.optimal_completion (a b : HexMesh.Space)
+  (h : 0 < Trilinear.euclid (Trilinear.Shape.cross a b)) :
+  ∃ c,
+    0 < { a := a, b := b, c := c }.volume ∧ { a := a, b := b, c := c }.condition = Trilinear.Shape.Cols.floorValue a b
+HexMesh.Cone.Trilinear.Shape.Cols.s08_corner (p : Trilinear.Shape.Cols) (nz : p.volume ≠ 0)
+  (h :
+    p.hasFace (Trilinear.Shape.Cols.row2 - Trilinear.Shape.Cols.row6)
+      (Trilinear.Shape.Cols.row7 - Trilinear.Shape.Cols.row6)) :
+  1599 < p.condition
+HexMesh.Cone.Trilinear.Shape.wall_limit {I : Type} {v : I → HexMesh.Corner → HexMesh.Space} {Ω F : Set HexMesh.Space}
+  {z h K : ℝ} (m : Mesh v Ω) (g : ∀ (i : I), Trilinear.RegularQ1 (v i))
+  (q : ∀ (i : I), Trilinear.Shape.controlled (v i) K) (w : ∃ i s, wallQuad (v i) s = F) (hh : 0 < h)
+  (sl : Trilinear.Shape.slab Ω z h) {x y : HexMesh.Space} (hx : x ∈ F) (hy : y ∈ F) : x 0 - y 0 ≤ 6 * K * (√3 * h)
+HexMesh.Cone.Trilinear.Shape.forced_bad_corner {I : Type} {v : I → HexMesh.Corner → HexMesh.Space}
+  {Ω F : Set HexMesh.Space} {z h K : ℝ} (m : Mesh v Ω) (g : ∀ (i : I), Trilinear.RegularQ1 (v i))
+  (w : ∃ i s, wallQuad (v i) s = F) (hh : 0 < h) (sl : Trilinear.Shape.slab Ω z h) {x y : HexMesh.Space} (hx : x ∈ F)
+  (hy : y ∈ F) (long : 6 * K * (√3 * h) < x 0 - y 0) : ∃ i a b c, K < (Trilinear.Shape.atCorner (v i) a b c).condition
+ThinSample.slab :
+  ThinSample.s.size = 12 ∧
+    (List.range 12).all ThinSample.bound = true ∧ ↑13 * ThinSample.wall ThinSample.s[8]! = ↑406844 * ThinSample.s[8]!.w
+ThinSample.spanRatio :
+  0 < ThinSample.ratioDen ∧
+    797 ^ 2 * ThinSample.ratioDen < ThinSample.ratioNum ∧
+      ThinSample.ratioNum < 798 ^ 2 * ThinSample.ratioDen ∧ 108 * 76 ^ 2 * ThinSample.ratioDen < ThinSample.ratioNum
+FiniteOrbit.signatureCounts : FiniteOrbit.counts (List.map FiniteOrbit.stamp FiniteOrbit.inputs)
+structure HexMesh.Cone.Relayer.Boundary : Type
+number of parameters: 0
+fields:
+  HexMesh.Cone.Relayer.Boundary.U : Relayer.Covector
+  HexMesh.Cone.Relayer.Boundary.D : Relayer.Covector
+  HexMesh.Cone.Relayer.Boundary.A : Fin 4 → H
+  HexMesh.Cone.Relayer.Boundary.X : Fin 4 → H
+  HexMesh.Cone.Relayer.Boundary.B : Fin 4 → H
+  HexMesh.Cone.Relayer.Boundary.top : ∀ (i : Fin 4), self.U (self.A i) = 0
+  HexMesh.Cone.Relayer.Boundary.bottom : ∀ (i : Fin 4), self.D (self.B i) = 0
+constructor:
+  HexMesh.Cone.Relayer.Boundary.mk (U D : Relayer.Covector) (A X B : Fin 4 → H) (top : ∀ (i : Fin 4), U (A i) = 0)
+    (bottom : ∀ (i : Fin 4), D (B i) = 0) : Relayer.Boundary
+HexMesh.Cone.Relayer.relayer {I : Type} {v : I → HexMesh.Corner → HexMesh.Space} (b : Relayer.Boundary)
+  (n g : Relayer.Covector) (L P L' P' : H) {a d : ℝ} (ha : 0 < a) (hd : 0 < d) (F G : Chart)
+  (hF : ∀ (V : H), F V = Relayer.update n g L P V)
+  (hG : ∀ (V : H), G V = Relayer.update (Relayer.replaceForm b.U n a) (Relayer.replaceForm b.D g d) L' P' V)
+  (hf : ∀ (i : Relayer.Label), 0 < Relayer.update n g L P (Relayer.pull b n g i) 3)
+  (hg :
+    ∀ (i : Relayer.Label),
+      0 <
+        Relayer.update (Relayer.replaceForm b.U n a) (Relayer.replaceForm b.D g d) L' P'
+          (Relayer.pull b (Relayer.replaceForm b.U n a) (Relayer.replaceForm b.D g d) i) 3)
+  (mesh : Mesh v (Relayer.shape fun i => Relayer.update n g L P (Relayer.pull b n g i))) :
+  Mesh (fun j c => Proj.act (LinearEquiv.symm F ≪≫ₗ G) (v j c))
+    (Relayer.shape fun i =>
+      Relayer.update (Relayer.replaceForm b.U n a) (Relayer.replaceForm b.D g d) L' P'
+        (Relayer.pull b (Relayer.replaceForm b.U n a) (Relayer.replaceForm b.D g d) i))
+LargeRows.positive_determinants :
+  0 < LargeRows.det LargeRows.oldF ∧ 0 < LargeRows.det LargeRows.newF ∧ 0 < LargeRows.det LargeRows.carry
+LargeRows.conjugate :
+  0 < LargeRows.factor ∧
+    LargeRows.product LargeRows.carry LargeRows.oldF = LargeRows.scale LargeRows.factor LargeRows.newF
+LargeRows.twelve_rays : LargeRows.samples.length = 12 ∧ LargeRows.samples.all LargeRows.carries = true
+LargeRows.collar_rows :
+  LargeRows.outer.length = 12 ∧
+    LargeRows.middle.length = 12 ∧
+      LargeRows.core.length = 12 ∧
+        ((LargeRows.outer ++ LargeRows.middle ++ LargeRows.core).all fun v => decide (0 < v.w)) = true
+LargeRows.first_collar : LargeRows.collar LargeRows.outer LargeRows.middle = true
+LargeRows.second_collar : LargeRows.collar LargeRows.middle LargeRows.core = true
+LargeRows.nested :
+  LargeRows.supports LargeRows.outer LargeRows.middle = true ∧
+    LargeRows.supports LargeRows.middle LargeRows.core = true ∧
+      LargeRows.supports LargeRows.core [] = true ∧
+        LargeRows.supports (List.map LargeRows.Sample.src LargeRows.samples) [] = true

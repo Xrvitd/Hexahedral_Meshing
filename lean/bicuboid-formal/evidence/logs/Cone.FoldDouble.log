@@ -1,0 +1,4 @@
+'HexMesh.Cone.Shell.Original.twiceThree_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.twiceThreeSide_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.twiceThreeTop_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.twiceThreeMid_intact' depends on axioms: [propext, Classical.choice, Quot.sound]

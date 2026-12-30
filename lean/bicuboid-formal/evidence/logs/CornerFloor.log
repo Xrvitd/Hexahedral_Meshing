@@ -1,0 +1,5 @@
+'HexMesh.Cone.Trilinear.Shape.Cols.face_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Cols.bound_at_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Cols.s08_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Cols.normal_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Cols.optimal_completion' depends on axioms: [propext, Classical.choice, Quot.sound]

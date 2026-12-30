@@ -1,0 +1,2 @@
+'HexMesh.Cone.Collar.Window.two_joints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.either_end' depends on axioms: [propext, Classical.choice, Quot.sound]

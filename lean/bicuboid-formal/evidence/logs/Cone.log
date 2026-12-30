@@ -1,0 +1,884 @@
+structure HexMesh.Cone.Mesh {I : Type} (v : I → HexMesh.Corner → HexMesh.Space) (K : Set HexMesh.Space) : Prop
+number of parameters: 3
+fields:
+  HexMesh.Cone.Mesh.cover : K = ⋃ i, HexMesh.body (v i)
+  HexMesh.Cone.Mesh.solid : ∀ (i : I), (interior (HexMesh.body (v i))).Nonempty
+  HexMesh.Cone.Mesh.corners : ∀ (i : I), Function.Injective (v i)
+  HexMesh.Cone.Mesh.vertices : ∀ (i : I), Set.extremePoints ℝ (HexMesh.body (v i)) = Set.range (v i)
+  HexMesh.Cone.Mesh.faces : ∀ (i : I) (F : Set HexMesh.Space),
+      HexMesh.Cut (HexMesh.body (v i)) F ↔ ∃ P, HexMesh.Subcube P ∧ HexMesh.part (v i) P = F
+  HexMesh.Cone.Mesh.trace : ∀ (i : I) (P : HexMesh.Corner → Prop),
+      HexMesh.Subcube P → ∀ (c : HexMesh.Corner), v i c ∈ HexMesh.part (v i) P ↔ P c
+  HexMesh.Cone.Mesh.separate : ∀ (i j : I),
+      i ≠ j → Disjoint (interior (HexMesh.body (v i))) (interior (HexMesh.body (v j)))
+  HexMesh.Cone.Mesh.contact : ∀ (i j : I), HexMesh.Cut (HexMesh.body (v i)) (HexMesh.body (v i) ∩ HexMesh.body (v j))
+constructor:
+  HexMesh.Cone.Mesh.mk {I : Type} {v : I → HexMesh.Corner → HexMesh.Space} {K : Set HexMesh.Space}
+    (cover : K = ⋃ i, HexMesh.body (v i)) (solid : ∀ (i : I), (interior (HexMesh.body (v i))).Nonempty)
+    (corners : ∀ (i : I), Function.Injective (v i))
+    (vertices : ∀ (i : I), Set.extremePoints ℝ (HexMesh.body (v i)) = Set.range (v i))
+    (faces :
+      ∀ (i : I) (F : Set HexMesh.Space),
+        HexMesh.Cut (HexMesh.body (v i)) F ↔ ∃ P, HexMesh.Subcube P ∧ HexMesh.part (v i) P = F)
+    (trace :
+      ∀ (i : I) (P : HexMesh.Corner → Prop),
+        HexMesh.Subcube P → ∀ (c : HexMesh.Corner), v i c ∈ HexMesh.part (v i) P ↔ P c)
+    (separate : ∀ (i j : I), i ≠ j → Disjoint (interior (HexMesh.body (v i))) (interior (HexMesh.body (v j))))
+    (contact : ∀ (i j : I), HexMesh.Cut (HexMesh.body (v i)) (HexMesh.body (v i) ∩ HexMesh.body (v j))) : Mesh v K
+structure HexMesh.Cone.Shell.Original.Embedded (p : Shell.Positions) (Ω : Set HexMesh.Space) : Prop
+number of parameters: 2
+fields:
+  HexMesh.Cone.Shell.Original.Embedded.skin : frontier Ω = ⋃ i, Shell.Original.surface p i
+  HexMesh.Cone.Shell.Original.Embedded.meet : ∀ (i j : Shell.Face),
+      i ≠ j →
+        Shell.Original.surface p i ∩ Shell.Original.surface p j =
+          (convexHull ℝ) (p '' ((Shell.Original.face i).ids ∩ (Shell.Original.face j).ids))
+  HexMesh.Cone.Shell.Original.Embedded.extreme : ∀ (i j : Shell.Face),
+      i ≠ j → IsExtreme ℝ (Shell.Original.surface p i) (Shell.Original.surface p i ∩ Shell.Original.surface p j)
+  HexMesh.Cone.Shell.Original.Embedded.proper : ∀ (i j : Shell.Face),
+      i ≠ j → ∃ q ∈ Shell.Original.surface p i, q ∉ Shell.Original.surface p j
+constructor:
+  HexMesh.Cone.Shell.Original.Embedded.mk {p : Shell.Positions} {Ω : Set HexMesh.Space}
+    (skin : frontier Ω = ⋃ i, Shell.Original.surface p i)
+    (meet :
+      ∀ (i j : Shell.Face),
+        i ≠ j →
+          Shell.Original.surface p i ∩ Shell.Original.surface p j =
+            (convexHull ℝ) (p '' ((Shell.Original.face i).ids ∩ (Shell.Original.face j).ids)))
+    (extreme :
+      ∀ (i j : Shell.Face),
+        i ≠ j → IsExtreme ℝ (Shell.Original.surface p i) (Shell.Original.surface p i ∩ Shell.Original.surface p j))
+    (proper : ∀ (i j : Shell.Face), i ≠ j → ∃ q ∈ Shell.Original.surface p i, q ∉ Shell.Original.surface p j) :
+    Shell.Original.Embedded p Ω
+structure HexMesh.Cone.Shell.Original.Regular (p : Shell.Positions) (o : HexMesh.Space) (i : Shell.Face) : Prop
+number of parameters: 3
+fields:
+  HexMesh.Cone.Shell.Original.Regular.full : AffineIndependent ℝ
+      ![p (Shell.Original.face i).a, p (Shell.Original.face i).b, p (Shell.Original.face i).d, o]
+  HexMesh.Cone.Shell.Original.Regular.diagonal : (openSegment ℝ (p (Shell.Original.face i).a)
+          (p (Shell.Original.face i).c) ∩
+        openSegment ℝ (p (Shell.Original.face i).b) (p (Shell.Original.face i).d)).Nonempty
+constructor:
+  HexMesh.Cone.Shell.Original.Regular.mk {p : Shell.Positions} {o : HexMesh.Space} {i : Shell.Face}
+    (full :
+      AffineIndependent ℝ ![p (Shell.Original.face i).a, p (Shell.Original.face i).b, p (Shell.Original.face i).d, o])
+    (diagonal :
+      (openSegment ℝ (p (Shell.Original.face i).a) (p (Shell.Original.face i).c) ∩
+          openSegment ℝ (p (Shell.Original.face i).b) (p (Shell.Original.face i).d)).Nonempty) :
+    Shell.Original.Regular p o i
+HexMesh.Cone.Shell.convex_intact {Ω : Set HexMesh.Space} {p : Shell.Positions} {o : HexMesh.Space}
+  (e : Shell.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (regular : ∀ (i : Shell.Face), Shell.Regular p o i) :
+  ∃ v,
+    Mesh v Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (v j) s = Shell.surface p i) ∧
+        ∀ (i : Fin 835) (a : HexMesh.Corner), v i a ∈ frontier Ω → v i a ∈ Set.range p
+HexMesh.Cone.Shell.Original.convex_intact {Ω : Set HexMesh.Space} {p : Shell.Positions} {o : HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ v,
+    Mesh v Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (v j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 835) (a : HexMesh.Corner), v i a ∈ frontier Ω → v i a ∈ Set.range p
+'HexMesh.Cone.Core.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Wing.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Belt.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Axes.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Axes.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.tree_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.five_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.mesh_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.convex_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.convex_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.switched_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (m : Shell.Adaptive.Mask) (a : m.Allowed p) :
+  ∃ v,
+    Mesh v Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (v j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin m.size) (z : HexMesh.Corner), v i z ∈ frontier Ω → v i z ∈ Set.range p
+HexMesh.Cone.Shell.Original.adaptive_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ v,
+    Mesh v Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (v j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin (835 - 109 * (Shell.Adaptive.choice p).count)) (z : HexMesh.Corner),
+          v i z ∈ frontier Ω → v i z ∈ Set.range p
+HexMesh.Cone.Shell.Original.balanced_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (d₀ : Shell.Adaptive.Same p 0 1)
+  (d₁ : Shell.Adaptive.Same p 2 3) (d₂ : Shell.Adaptive.Same p 4 5) (d₃ : Shell.Adaptive.Same p 6 7)
+  (d₄ : Shell.Adaptive.Same p 8 9) :
+  ∃ v,
+    Mesh v Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (v j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 290) (z : HexMesh.Corner), v i z ∈ frontier Ω → v i z ∈ Set.range p
+'HexMesh.Cone.Shell.Ratios.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Sheet.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.switched_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.adaptive_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.balanced_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.mantle_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 736) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.ring_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Roof.exists_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Roof.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Layer.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.mantle_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.double_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 637) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.double_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.stack_intact {p t : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space} {n : ℕ}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (path : Collar.Stack o n p t) :
+  ∃ v,
+    Mesh v Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (v j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin (10 * n + (835 - 109 * (Shell.Adaptive.choice t).count))) (z : HexMesh.Corner),
+          v i z ∈ frontier Ω → v i z ∈ Set.range p
+'HexMesh.Cone.Collar.Stack.use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.stack_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.compass_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 627) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+HexMesh.Cone.Shell.Original.triple_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 528) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.Glide.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.beam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.strides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Motor.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Picture.quarter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Picture.swapEnds_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.compass_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Motor.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Motor.sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.triple_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.ruled_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p) (up : Shell.Adaptive.Same p 2 3)
+  (low : Shell.Adaptive.Same p 8 9) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 310) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.top_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.bottom_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Motor.longitudinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.lower_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.ruled_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.halves_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p) (w : Collar.Planar p) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 2) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.Roof.flat_waist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.halves_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Collar.Stack.persistent {o : HexMesh.Space} {p t : Shell.Positions} {d : ℕ} (path : Collar.Stack o d p t)
+  (ad : Collar.Admissible p o) (w : ¬Collar.Planar p) :
+  ¬Collar.Planar t ∧
+    (Shell.Adaptive.Same t 2 3 ↔ Shell.Adaptive.Same p 2 3) ∧ (Shell.Adaptive.Same t 8 9 ↔ Shell.Adaptive.Same p 8 9)
+HexMesh.Cone.Collar.Stack.limit {o : HexMesh.Space} {p t : Shell.Positions} {d : ℕ} (path : Collar.Stack o d p t)
+  (ad : Collar.Admissible p o) (w : ¬Collar.Planar p) (top : ¬Shell.Adaptive.Same p 2 3)
+  (bot : ¬Shell.Adaptive.Same p 8 9) (m : Shell.Adaptive.Mask) (ok : m.Allowed t) :
+  m.count ≤ 3 ∧ 508 + 10 * d ≤ 10 * d + m.size
+HexMesh.Cone.Shell.Original.spoke_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (a : Collar.UpAxis p ∨ Collar.DownAxis p) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 518) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+HexMesh.Cone.Shell.Original.one_axis_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p)
+  (u : Shell.Adaptive.Same p 2 3 ∨ Shell.Adaptive.Same p 8 9) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 419) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.Layer.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Layer.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Layer.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.zero_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.cap_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Admissible.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Layer.warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Stack.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Stack.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.oneAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.spoke_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.one_axis_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.focused_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 619,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+HexMesh.Cone.Shell.Original.focused₂_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p) :
+  ∃ n ≤ 520,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Sweep.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Frame4.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Params.margin00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Params.margin01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Params.margin10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Params.margin11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Params.margin20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Params.margin21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Layout.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Layout.heal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Layout.unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Axes.paired_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Sheet.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Motor.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.focus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.focus₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.focused_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.focused₂_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.directed_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 603,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Collar.Picture.mirror_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.rotate_rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.chain_acyclic' depends on axioms: [propext]
+'HexMesh.Cone.Shell.Adaptive.chain_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.directed_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.slide_acyclic' depends on axioms: [propext]
+'HexMesh.Cone.Shell.Adaptive.slide_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.slide_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (a : Collar.UpAxis p ∨ Collar.DownAxis p) :
+  ∃ n ≤ 502,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.slide_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.finishFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.align_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p)
+  (u : Shell.Adaptive.Same p 2 3 ∨ Shell.Adaptive.Same p 8 9) :
+  ∃ n ≤ 411,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.align_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Equator.Route.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.Double.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Floor.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Motor.open_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.unite_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.thread_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Heading.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.shared_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 595,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.shared_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.glue_first_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (a : Collar.UpAxis p ∨ Collar.DownAxis p) :
+  ∃ n ≤ 494,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.glue_first_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.closes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.Chart.Motion.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.Chart.Safe.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.Chart.Safe.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.Chart.of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Redraw.Chart.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.redraw_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i)
+  (z : Collar.Redraw.Eligible p ∨ Collar.Redraw.Eligible (Collar.swapEnds p)) :
+  ∃ n ≤ 504,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.redraw_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.crown_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 520,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.crown_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.crown_flat_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i)
+  (z : Collar.Redraw.OpenFlat p ∨ Collar.Redraw.OpenFlat (Collar.swapEnds p)) :
+  ∃ n ≤ 490,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.crown_flat_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.Setting.dial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.Dial.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.Inside.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.Inside.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.Dial.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.Setting.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Crown.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.window_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 512,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.window_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.by_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.aim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.flat_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.Lens.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.Lens.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.low_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.last_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.bar_one_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p)
+  (a : Shell.Adaptive.Same p 2 3 ∨ Shell.Adaptive.Same p 8 9) :
+  ∃ n ≤ 403,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.bar_one_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.bar_two_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (b : Collar.Both p) (a : Shell.Adaptive.Same p 2 3)
+  (z : Shell.Adaptive.Same p 8 9) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+        ∀ (i : Fin 302) (x : HexMesh.Corner), t i x ∈ frontier Ω → t i x ∈ Set.range p
+'HexMesh.Cone.Shell.Original.bar_two_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.joined_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.bar_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.not_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.shift_bars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Flap.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Sheet.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.skew_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.ledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.positive_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.guides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.double_aim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.cross_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.facing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.lower_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.open_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.front_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.port_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.two_joints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.either_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.port_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.port_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 504,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          ∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p
+'HexMesh.Cone.Shell.Original.port_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.single_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) (d : Collar.Window.Dial)
+  (motion : d.Rails p q) (tests : Collar.Window.Measured q o d.output) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 494) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 494), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.single_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.quality_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 504,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          (∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+            ∀ (i : Fin n), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.quality_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.Dial.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.measured_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.six_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.Circuit Sweep.Net.six q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 486) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 486), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.six_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.net_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) {d : ℕ} (s : Collar.Stack o d p q) {m : Sweep.Net.Marking}
+  {u : Sweep.Net.Cuts} (check : m.Circuit u q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin (10 * d + Sweep.Net.Marking.total u)) (z : HexMesh.Corner),
+            t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin (10 * d + Sweep.Net.Marking.total u)), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.net_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Marking.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Marking.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Marking.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.majorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.univalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.pair_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.optimal_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.chord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.crease_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (path : Collar.Layer p q o)
+  (m : Sweep.Net.Fold.ReadyFold q o true) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 460) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 460), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.crease_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.crease_two_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (path : Collar.Stack o 2 p q)
+  (m : Sweep.Net.Fold.ReadyFold q o true) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 470) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 470), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.crease_two_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.crease_any_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (path : Collar.Stack o 2 p q)
+  (m : Sweep.Net.Fold.ReadyFold q o false) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 478) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 478), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.crease_any_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.fold_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) {d : ℕ} {u : Bool} (path : Collar.Stack o d p q)
+  (m : Sweep.Net.Fold.ReadyFold q o u) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin (10 * d + Sweep.Net.Fold.amount u)) (z : HexMesh.Corner),
+            t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin (10 * d + Sweep.Net.Fold.amount u)), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.fold_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Marking.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Chart.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Chart.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Rows.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Rows.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.fold_net_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) {d : ℕ} (s : Collar.Stack o d p q) {m : Sweep.Net.Marking}
+  {u : Sweep.Net.Cuts} (check : m.FoldCircuit u q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin (10 * d + Sweep.Net.Marking.foldCount u)) (z : HexMesh.Corner),
+            t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin (10 * d + Sweep.Net.Marking.foldCount u)),
+            Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.fold_net_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Marking.foldCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.foldLayered' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.fourJoints_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.fourJoints q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 444) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 444), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.fourJoints_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.creaseSix_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.creaseSix q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 428) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 428), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.creaseSix_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.creaseSixAlt_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.creaseSixAlt q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 428) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 428), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.creaseSixAlt_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.bridgeWindow_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) {d : ℕ} (path : Collar.Stack o d p q)
+  (t : Sweep.Net.Fold.JoinData q o) {s : ℝ} (ok : t.Window s) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin (10 * d + 450)) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin (10 * d + 450)), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.bridgeWindow_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.bridgeWindow_base_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (t : Sweep.Net.Fold.JoinData p o) {s : ℝ} (ok : t.Window s) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 450) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 450), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.bridgeWindow_base_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.bridgeWindow_one_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (path : Collar.Layer p q o) (t : Sweep.Net.Fold.JoinData q o)
+  {s : ℝ} (ok : t.Window s) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 460) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 460), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.bridgeWindow_one_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.bridgeWindow_two_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (path : Collar.Stack o 2 p q) (t : Sweep.Net.Fold.JoinData q o)
+  {s : ℝ} (ok : t.Window s) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 470) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 470), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.bridgeWindow_two_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Law.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.cap₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.cap₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Chart.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Placed.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Placed.folds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Crossed.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Crossed.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.JoinData.obtain_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.crease_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.east_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.west_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.upper_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.lower_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.Beam.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.JoinData.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Fold.JoinData.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.tripleSeven_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.tripleSeven q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 420) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 420), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.tripleSeven_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.tripleSevenAlt_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.tripleSevenAlt q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 420) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 420), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.tripleSevenAlt_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.tripleEight_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.tripleEight q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 412) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 412), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.tripleEight_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.twiceThree_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.twiceThree q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 404) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 404), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.twiceThree_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.twiceThreeSide_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.twiceThreeSide q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 404) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 404), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.twiceThreeSide_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.twiceThreeTop_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.twiceThreeTop q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 404) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 404), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.twiceThreeTop_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.twiceThreeMid_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.twiceThreeMid q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 404) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 404), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.twiceThreeMid_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.ringTen_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Layer p q o) {m : Sweep.Net.Marking}
+  (check : m.FoldCircuit Sweep.Net.ringTen q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 396) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 396), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.ringTen_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.strand_net_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) {d : ℕ} (s : Collar.Stack o d p q) {m : Sweep.Net.Marking}
+  {u : Sweep.Net.Cuts} (check : m.StrandCircuit u q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin (10 * d + Sweep.Net.Marking.strandCount u)) (z : HexMesh.Corner),
+            t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin (10 * d + Sweep.Net.Marking.strandCount u)),
+            Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.strand_net_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.strandFour_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Stack o 2 p q) {m : Sweep.Net.Marking}
+  (check : m.StrandCircuit Sweep.Net.strandFour q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 396) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 396), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.strandFour_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Orbit.Hop.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Orbit.Move.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Orbit.Hop.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.Marking.strandCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.trident_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) :
+  ∃ n ≤ 496,
+    ∃ t,
+      Mesh t Ω ∧
+        (∀ (i : Shell.Face), ∃ j s, wallQuad (t j) s = Shell.Original.surface p i) ∧
+          (∀ (i : Fin n) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+            ∀ (i : Fin n), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.trident_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.trident_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.triCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.triEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.tridentJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.tridentInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.tridentMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.tridentStitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.aimLit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.lift_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.lift_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.westSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.roofSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.frontCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.bottomCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.Tune.roofStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.peeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Trident.cap_solid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Cols.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.full_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.exact_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.no_angle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Cols.aspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.wall_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.forced_bad_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.measured_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.oneTrident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Collar.Window.Dial.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.oneTrident_intact {p : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) {q : Shell.Positions} {F : Collar.Window.Planes}
+  (s : Collar.Layer p q o) (m : Collar.Window.Measured q o F) (u : Collar.Window.Matched q F) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 486) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 486), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.oneTrident_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Prism.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Prism.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.Prism.halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Trilinear.Shape.corner_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.linked_total' does not depend on any axioms
+HexMesh.Cone.Shell.Original.linkedOne_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Stack o 1 p q) {m : Sweep.Net.Marking}
+  (check : m.Circuit Sweep.Net.linked q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 486) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 486), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.linkedOne_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.linkedTwo_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Stack o 2 p q) {m : Sweep.Net.Marking}
+  (check : m.Circuit Sweep.Net.linked q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 496) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 496), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.linkedTwo_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.upperContact_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Stack o 2 p q) {m : Sweep.Net.Marking}
+  (check : m.Circuit Sweep.Net.withKJ q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 488) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 488), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.upperContact_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HexMesh.Cone.Shell.Original.acrossWaist_intact {p q : Shell.Positions} {o : HexMesh.Space} {Ω : Set HexMesh.Space}
+  (e : Shell.Original.Embedded p Ω) (k : IsCompact Ω) (c : Convex ℝ Ω) (h : o ∈ interior Ω)
+  (r : ∀ (i : Shell.Face), Shell.Original.Regular p o i) (s : Collar.Stack o 1 p q) {m : Sweep.Net.Marking}
+  (check : m.Circuit Sweep.Net.withWX q o) :
+  ∃ t,
+    Mesh t Ω ∧
+      (∀ (i : Shell.Face), ∃ j z, wallQuad (t j) z = Shell.Original.surface p i) ∧
+        (∀ (i : Fin 478) (z : HexMesh.Corner), t i z ∈ frontier Ω → t i z ∈ Set.range p) ∧
+          ∀ (i : Fin 478), Trilinear.RegularQ1 (t i) ∧ Trilinear.HomeomorphicQ1 (t i)
+'HexMesh.Cone.Shell.Original.acrossWaist_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Sweep.Net.withKJ_total' does not depend on any axioms
+'HexMesh.Cone.Sweep.Net.withWX_total' does not depend on any axioms

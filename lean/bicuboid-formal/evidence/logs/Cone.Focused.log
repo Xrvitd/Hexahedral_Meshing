@@ -1,0 +1,2 @@
+'HexMesh.Cone.Shell.Original.focused_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Original.focused₂_intact' depends on axioms: [propext, Classical.choice, Quot.sound]

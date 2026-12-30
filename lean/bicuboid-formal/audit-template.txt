@@ -1,0 +1,75 @@
+import Lean.Util.CollectAxioms
+
+open Lean
+set_option maxHeartbeats 400000000
+set_option maxRecDepth 32768
+
+-- This inspects declarations from the original imported modules only.
+-- It adds no theorem or axiom to their proofs.
+run_elab do
+  let env ← getEnv
+  let wanted : List String := [%MODULES%]
+  let roots : List String := [%ROOTS%]
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let names := env.header.moduleNames
+  let mut reached := 0
+  let mut declarations := 0
+  let mut proofs := 0
+  let mut helpers : List Name := []
+  let mut localNames : NameSet := {}
+  let mut summary : CollectAxioms.State := {}
+  for i in [0:names.size] do
+    let mod := names[i]!
+    if wanted.contains mod.toString then
+      reached := reached + 1
+      let contents := env.header.moduleData[i]!.constants
+      for c in contents do
+        declarations := declarations + 1
+        localNames := localNames.insert c.name
+        if c.isUnsafe || c.isPartial then
+          let .str base "_unsafe_rec" := c.name |
+            throwError "unexpected unsafe declaration {c.name}"
+          let some d := env.checked.get.find? base | throwError "missing parent {base}"
+          if d.isUnsafe || d.isPartial then throwError "invalid recursion parent {base}"
+          logInfo m!"COMPILER helper {c.name}"
+          helpers := c.name :: helpers
+          continue
+        if let .axiomInfo _ := c then
+          throwError "unexpected axiom in {mod}: {c.name}"
+        if let .thmInfo _ := c then
+          proofs := proofs + 1
+        let (_, r) := ((CollectAxioms.collect c.name).run env).run summary
+        summary := r
+  unless reached == wanted.length do
+    throwError "incomplete coverage {reached}/{wanted.length} modules"
+  let mut graph := 0
+  for z in summary.visited do
+    let some e := env.checked.get.find? z | throwError "missing dependency {z}"
+    if e.isUnsafe || e.isPartial then throwError "unsafe or partial dependency {z}"
+    graph := graph + 1
+  for n in helpers do
+    if summary.visited.contains n then throwError "compiler helper in a checked proof: {n}"
+  for n in summary.axioms do
+    unless allowed.contains n do throwError "unexpected axiom in combined dependency graph: {n}"
+  logInfo m!"ALL modules {reached}, local constants {declarations}, theorem declarations {proofs}"
+  logInfo m!"ALL generated recursion helpers {helpers.length}, dependencies on these helpers 0"
+  logInfo m!"ALL dependency graph {graph}, unsafe or partial dependencies 0"
+  logInfo m!"ALL transitive axioms {summary.axioms}"
+  for label in roots do
+    let root := label.toName
+    unless localNames.contains root do throwError "missing local theorem {root}"
+    let some (.thmInfo _) := env.checked.get.find? root | throwError "not a theorem: {root}"
+    let (_, s) := ((CollectAxioms.collect root).run env).run {}
+    for ax in s.axioms do
+      unless allowed.contains ax do throwError "unexpected axiom for {root}: {ax}"
+    logInfo m!"ROOT {root}  axioms {s.axioms}"
+    for (owner, must, avoid) in [%RULES%] do
+      if label == owner then
+        for name in (must : List String) do
+          unless s.visited.contains name.toName do
+            throwError "missing dependency of {root}: {name}"
+          logInfo m!"  REQUIRED {name}"
+        for name in (avoid : List String) do
+          if s.visited.contains name.toName then
+            throwError "unwanted dependency of {root}: {name}"
+          logInfo m!"  ABSENT {name}"

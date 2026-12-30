@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.gz binary
+# Keep the byte-for-byte proof archive and its original manifests intact.
+lean/bicuboid-formal/** -text
+# Preserve the exact paper statement on platforms with automatic line conversion.
+lean/statement/BoundaryInput.lean -text

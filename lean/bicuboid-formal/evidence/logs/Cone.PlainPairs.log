@@ -1,0 +1,3 @@
+'HexMesh.Cone.PlainCore.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Axes.pairedFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMesh.Cone.Shell.Adaptive.Plain.project' depends on axioms: [propext, Classical.choice, Quot.sound]
