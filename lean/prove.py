@@ -1,4 +1,4 @@
-"""Rebuild the proof and replay the paper statement in a fresh working tree."""
+"""Rebuild the proof and replay the final theorems in a fresh working tree."""
 
 import argparse
 import os
@@ -12,6 +12,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "bicuboid-formal"
 PAPER = HERE / "statement"
+GENERAL = HERE / "general"
+BOUND = HERE / "bound488"
 
 
 @contextmanager
@@ -74,7 +76,7 @@ def main():
     p.add_argument(
         "--statement-only",
         action="store_true",
-        help="validate an existing full build from this release, then replay the theorem",
+        help="validate an existing full build from this release, then replay the theorems",
     )
     a = p.parse_args()
     if not __debug__ or sys.version_info < (3, 10):
@@ -108,9 +110,13 @@ def main():
                 BASE, target, ignore=shutil.ignore_patterns("__pycache__", ".lake", "build")
             )
             run(target, "sh", "verify.sh")
-        print("Rechecking the 423 modules, including the printed theorem.", flush=True)
-        run(PAPER, "bash", "check.sh", str(target), str(packages), env["LEANBIN"], "--replay")
-        print("PASS paperBounds and paper496", flush=True)
+        tools = (str(target), str(packages), env["LEANBIN"])
+        run(PAPER, "bash", "check.sh", *tools)
+        print("Adding the 488-cell bound and rechecking all 433 modules.", flush=True)
+        run(BOUND, *py, "check.py", *tools, "--jobs", str(a.jobs), "--replay")
+        print("PASS paperBounds, paper496, paper488 and paper482", flush=True)
+        print("Adding the general case and replaying it with the core.", flush=True)
+        run(GENERAL, *py, "check.py", *tools, "--jobs", str(a.jobs), "--replay")
 
 
 if __name__ == "__main__":

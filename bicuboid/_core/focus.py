@@ -45,6 +45,11 @@ def layout(A, B, D, O, T, m, alpha, lam, e):
     return cap, plans
 
 
+def seams(hole):
+    """The patches whose first step is left open. 0 stands for none, a tuple for several."""
+    return hole if isinstance(hole, tuple) else (hole,)
+
+
 def fits(plan, coordinates):
     """Both layers of each side, including the physical chart and the six-cell ring."""
     A, B, S, T, O, L, R, r, s, t, i, j = plan
@@ -64,7 +69,7 @@ def fits(plan, coordinates):
             return False
         x = coordinates(frame, active)
         y = coordinates(frame, other)
-        if any(w <= 0 and (not n or n != hole) for n, w in enumerate(signs(x))):
+        if any(w <= 0 and (not n or n not in seams(hole)) for n, w in enumerate(signs(x))):
             return False
         after = sub(mul(1 + dot(steps, x), y), mul(dot(steps, y), x))
         if min(signs(after)) <= 0:
@@ -108,7 +113,7 @@ def sweep(plan, weights):
         for face in panels:
             columns = list(map(path, face))
             for h in range(4):
-                if n and ((h == 0 and n == i) or (h == 3 and n == j)):
+                if n and ((h == 0 and n in seams(i)) or (h == 3 and n in seams(j))):
                     continue
                 yield tuple(col[k] for k in (h, h + 1) for col in columns)
     rim = [rr, bb, add(mul(2, bb), o), add(bb, mul(2, o)), o, add(rr, o)]

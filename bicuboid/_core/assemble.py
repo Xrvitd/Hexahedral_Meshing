@@ -84,7 +84,11 @@ def solve(eqs):
 
 def schedule(points, mode, mask=None):
     """Solve the two weight systems before constructing any shared interface."""
-    rows = plan(points, mode, mask)
+    yield from weigh(plan(points, mode, mask))
+
+
+def weigh(rows):
+    """Both faces of every pair with the weights that make neighboring blocks agree."""
     re = []
     be = []
     for (a, b, c, d), (_, _, y, z), (u, v, w), (t, g, h), direct in rows:
@@ -259,12 +263,14 @@ def bisect(shape, mode):
     return ("\n".join(lines) + "\n").encode("ascii"), info
 
 
-def build(shape, mode="auto", mask=None, *, three=True):
+def build(shape, mode="auto", mask=None, *, three=True, star=False):
     """Return exact mesh bytes and the trace of the selected construction.
 
     The public API fixes auto mode and the three-sweep joint projection.
     The internal modes expose the intermediate plans used in the proof.
+    With star=True, one 151-cell block replaces 159 cells where both variants apply.
     """
+    assert not star or (mode == "auto" and mask is None and three)
     if not all(
         shell.det(*(shape.points[i] for i in f[:3]), p) <= 0
         for f in shape.faces
@@ -280,7 +286,13 @@ def build(shape, mode="auto", mask=None, *, three=True):
             return bisect(shape, mode)
         if mode == "halves":
             raise ValueError("A planar waist and positive heights on both ends are required.")
-    inner, layers, mask, perm = choose(pts, o, mode, mask)
+    chosen = choose(pts, o, mode, mask)
+    starred = None
+    if star:
+        from .star import apex, block, orient, select
+
+        starred, chosen = select(pts, o, chosen)
+    inner, layers, mask, perm = chosen
     pts = tuple(pts[i] for i in perm)
     submode = "joint" if mode == "joint" else "adaptive"
     meshes = tables(submode)
@@ -309,7 +321,10 @@ def build(shape, mode="auto", mask=None, *, three=True):
         layer["stop"] = len(cells)
         pts = tuple(inside)
     assert pts == inner
-    tasks = list(schedule(pts, "directed" if mode == "auto" else submode, mask))
+    rows = plan(pts, "directed" if mode == "auto" else submode, mask)
+    if starred == 4:
+        rows = orient(pts, o, rows)
+    tasks = list(weigh(rows))
     united = {}
     if layers and layers[-1]["side"] in ("fan", "crown"):
         from .union import make
@@ -324,7 +339,7 @@ def build(shape, mode="auto", mask=None, *, three=True):
         if layers[-1].get("port"):
             from . import port
 
-            o, step, params = port.apex(pts, o)
+            o, step, params = port.apex(pts, o) if starred is None else apex(pts)
             united = make(pts, o, tasks, step, coordinates)
             united[0][0].update(params)
             if three:
@@ -337,6 +352,9 @@ def build(shape, mode="auto", mask=None, *, three=True):
             o, step = common_apex(pts, o)
             united = make(pts, o, tasks, step, coordinates)
         united[0][0]["window"] = step
+    if starred is not None:
+        f, g = tasks[2 * starred : 2 * starred + 2]
+        united[starred] = block(pts, o, f, g, back=starred == 1)
     for pair in range(5):
         f, g = tasks[2 * pair : 2 * pair + 2]
         if pair in united:
@@ -361,7 +379,9 @@ def build(shape, mode="auto", mask=None, *, three=True):
             blocks.append(
                 dict(
                     pair=pair,
-                    kind="trident"
+                    kind="star"
+                    if data.get("star")
+                    else "trident"
                     if data.get("trident")
                     else "port"
                     if data.get("port")
@@ -438,6 +458,7 @@ def build(shape, mode="auto", mask=None, *, three=True):
     direct = sum(p["branch"] == "direct" for p in pairs)
     tight = sum("epsilon" in p for p in pairs)
     tri = any(p.get("trident") for p in pairs)
+    saved = 0 if starred is None else 12  # A star block has 151 = 167 - 4 - 12 cells.
     assert (
         len(cells)
         == sum(6 if l["side"] == "crown" else 10 for l in layers)
@@ -446,6 +467,7 @@ def build(shape, mode="auto", mask=None, *, three=True):
         - 8 * tight
         - 4 * len(united)
         - 8 * tri
+        - saved
     )
     if mode == "auto":
         both = all(opened(shape.labelled, k) for k in ("top", "bottom"))
@@ -454,6 +476,8 @@ def build(shape, mode="auto", mask=None, *, three=True):
             from .mantle import agree
 
             limit = (496 if three else 504, 403, 302)[(agree(shape.labelled) & 18).bit_count()]
+        if starred is not None:
+            limit -= 8
         assert len(cells) <= limit
     lines = [f"{len(ids)} {len(cells)}"] + [
         " ".join(map(integer_text, q)) for rows in (ids, cells) for q in rows
@@ -465,6 +489,7 @@ def build(shape, mode="auto", mask=None, *, three=True):
         mask=mask,
         direct_count=direct,
         two_seams=tight,
+        star=starred,
         permutation=perm,
         point_order=[shape.order[i] for i in perm],
         center=o,

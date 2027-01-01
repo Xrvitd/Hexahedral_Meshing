@@ -95,6 +95,8 @@ def main():
     modules = [
         m for m in (BASE / "external.txt").read_text().splitlines() if m.startswith("Mathlib.")
     ]
+    # The general case needs three more library modules, among them Tutte's theorem.
+    modules += (HERE / "general" / "external.txt").read_text().split()
 
     def ready():
         built = libs / "mathlib/.lake/build/lib/lean"

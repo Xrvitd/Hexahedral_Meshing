@@ -135,7 +135,7 @@
       11
     ]
   ],
-  "convention": "Cell ranges [start, stop) are zero-based. Pair numbers start at 1. Groups are non-pair cells, pairs 1+3, pair 2, pairs 4+5.",
+  "convention": "Cell ranges [start, stop) are zero-based. Pair numbers start at 1. Groups are non-pair cells, pairs 1+3, pair 2, pairs 4+5. examples_bound_488 holds the two meshes that change with --bound 488.",
   "examples": {
     "S00-2.json": {
       "vertices": 12,
@@ -677,6 +677,173 @@
         }
       ],
       "sha256": "68a3584ab30a7aaed090dc93a7e77bb9099a797b0673ca6400526a70a88213ea"
+    }
+  },
+  "examples_bound_488": {
+    "S56-490.json": {
+      "vertices": 514,
+      "cells": 482,
+      "working_to_input_vertices": [
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "groups": [
+        6,
+        108,
+        58,
+        310
+      ],
+      "ranges": [
+        {
+          "kind": "layer",
+          "layer": 1,
+          "mode": "crown",
+          "start": 0,
+          "stop": 6
+        },
+        {
+          "pair": 1,
+          "kind": "united",
+          "start": 6,
+          "stop": 60
+        },
+        {
+          "pair": 2,
+          "kind": "wing",
+          "start": 60,
+          "stop": 86
+        },
+        {
+          "pair": 2,
+          "kind": "wing",
+          "start": 86,
+          "stop": 112
+        },
+        {
+          "pair": 2,
+          "kind": "belt",
+          "start": 112,
+          "stop": 118
+        },
+        {
+          "pair": 3,
+          "kind": "united",
+          "start": 118,
+          "stop": 172
+        },
+        {
+          "pair": 4,
+          "kind": "cap",
+          "start": 172,
+          "stop": 173
+        },
+        {
+          "pair": 4,
+          "kind": "right",
+          "start": 173,
+          "stop": 227
+        },
+        {
+          "pair": 4,
+          "kind": "left",
+          "start": 227,
+          "stop": 277
+        },
+        {
+          "pair": 4,
+          "kind": "front",
+          "start": 277,
+          "stop": 331
+        },
+        {
+          "pair": 5,
+          "kind": "star",
+          "start": 331,
+          "stop": 482
+        }
+      ],
+      "sha256": "f6c99298738527a3f0015de4436263c7261a3bb4662c85de0dad67848f7df0c3"
+    },
+    "asymmetric.json": {
+      "vertices": 520,
+      "cells": 488,
+      "working_to_input_vertices": [
+        3,
+        0,
+        1,
+        2,
+        7,
+        4,
+        5,
+        6,
+        11,
+        8,
+        9,
+        10
+      ],
+      "groups": [
+        20,
+        108,
+        151,
+        209
+      ],
+      "ranges": [
+        {
+          "kind": "layer",
+          "layer": 1,
+          "mode": "anticipate",
+          "start": 0,
+          "stop": 10
+        },
+        {
+          "kind": "layer",
+          "layer": 2,
+          "mode": "bottom",
+          "start": 10,
+          "stop": 20
+        },
+        {
+          "pair": 1,
+          "kind": "united",
+          "start": 20,
+          "stop": 74
+        },
+        {
+          "pair": 2,
+          "kind": "star",
+          "start": 74,
+          "stop": 225
+        },
+        {
+          "pair": 3,
+          "kind": "united",
+          "start": 225,
+          "stop": 279
+        },
+        {
+          "pair": 4,
+          "kind": "trident",
+          "start": 279,
+          "stop": 329
+        },
+        {
+          "pair": 5,
+          "kind": "trident",
+          "start": 329,
+          "stop": 488
+        }
+      ],
+      "sha256": "b3cbbea7af14f15f7b3b6cce4406b71f209af13b4d4d68e61046252b217df5d4"
     }
   }
 }

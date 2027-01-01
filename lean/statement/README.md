@@ -3,7 +3,7 @@
 Start at the end of [BoundaryInput.lean](BoundaryInput.lean). The namespace is `HexMesh.Cone.Shell.Original.Boundary`.
 
 * `paperBounds` states the input in full. It gives a mesh of exactly 875 cells, a second bound of at most 544 and a third bound of at most 496, all on the same input. These are existence claims. No common refinement or minimum count is asserted.
-* `paper496` spells out the output. The cells form a geometric mesh. Each prescribed quad is an entire cell face. Every boundary vertex is one of the input vertices. The trilinear maps are regular and are homeomorphisms onto their cells.
+* `paper496` spells out the output. The same statement with 488 cells is `paper488` in [bound488](../bound488/README.md). The cells form a geometric mesh. Each prescribed quad is an entire cell face. Every boundary vertex is one of the input vertices. The trilinear maps are regular and are homeomorphisms onto their cells.
 
 ## What the reader has to check
 
@@ -20,4 +20,4 @@ The lemma `hypotheses` supplies `Embedded` and `Regular` to `common_bounds` in [
 
 ## Verify the statement
 
-Follow the [replay instructions](../README.md) from the repository root. The driver compiles [BoundaryInput.lean](BoundaryInput.lean) against the rebuilt core. The [checker](check.sh) uses a temporary directory for the extra module and leaves the 422-module source tree unchanged.
+Follow the [replay instructions](../README.md) from the repository root. The driver compiles [BoundaryInput.lean](BoundaryInput.lean) against the rebuilt core. The [checker](check.sh) uses a temporary directory for the extra module and leaves the 422-module source tree unchanged. With `--replay` it sends these 423 modules through the kernel. The driver replays them later, together with the ten modules for 488 cells.

@@ -43,6 +43,29 @@ class MeshTests(unittest.TestCase):
                     report.cells * (report.cells - 1) // 2,
                 )
 
+    def test_star_block(self):
+        expected = json.loads((EXAMPLES / "expected488.json").read_text())
+        self.assertEqual(sorted(row["cells"] for row in expected.values()), [482, 488])
+        for name, row in expected.items():
+            with self.subTest(name=name):
+                path = self.out.parent / (name + ".hex.gz")
+                report = generate(EXAMPLES / name, path, bound=488)
+                self.assertEqual(report.decompressed_sha256, row["sha256"])
+                self.assertEqual((report.cells, report.outer_quads), (row["cells"], 10))
+                self.assertGreater(report.min_corner_scaled_jacobian, 0)
+
+    def test_smaller_bound_keeps_other_meshes(self):
+        expected = json.loads((EXAMPLES / "expected.json").read_text())
+        for name in ("S00-2.json", "S01-302.json", "S54-395.json", "S55-403.json"):
+            with self.subTest(name=name):
+                path = self.out.parent / (name + ".hex.gz")
+                report = generate(EXAMPLES / name, path, bound=488)
+                self.assertEqual(report.decompressed_sha256, expected[name]["sha256"])
+        for bad in (0, 480, 490, 504):
+            with self.subTest(bound=bad), self.assertRaises(ValueError):
+                generate(self.boundary, self.out, bound=bad)
+            self.assertFalse(self.out.exists())
+
     def test_expanded_illustration(self):
         mesh = EXAMPLES / "expanded.hex.gz"
         report = verify_mesh(EXAMPLES / "asymmetric.json", mesh)
@@ -139,6 +162,17 @@ class MeshTests(unittest.TestCase):
             check=True,
         )
         self.assertEqual(json.loads(p.stdout)["outer_quads"], 10)
+        self.out.unlink()
+        for bound, code in (("488", 0), ("480", 2)):
+            p = subprocess.run(
+                [sys.executable, *args, "--bound", bound],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p.returncode, code)
+            self.assertEqual(self.out.exists(), code == 0)
+            self.out.unlink(missing_ok=True)
 
     def test_exact_decimal_points_and_extreme_scale(self):
         # Geometry and acceptance must be independent of binary64 volume range.

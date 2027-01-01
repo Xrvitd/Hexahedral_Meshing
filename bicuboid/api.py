@@ -87,8 +87,12 @@ def verify_mesh(boundary: Boundary, path: str | Path) -> MeshReport:
     return _check(_boundary(boundary), _bytes(path))
 
 
-def generate(boundary: Boundary, output: str | Path) -> MeshReport:
+def generate(boundary: Boundary, output: str | Path, *, bound: int = 496) -> MeshReport:
     """Construct at most 496 cells and write a new .hex.gz after all checks.
+
+    With bound=488, a star block replaces one block wherever the default needs 490
+    or 496 cells. The result has at most 482 or 488 cells. They are usually much thinner.
+    All other inputs give the same mesh for both bounds.
 
     Pass a JSON path, twelve ordered coordinate triples, or a dictionary of
     vertices and faces. Python floats are rejected. Use integers, Fraction
@@ -99,20 +103,24 @@ def generate(boundary: Boundary, output: str | Path) -> MeshReport:
         raise ValueError("Choose an output filename ending in .hex.gz.")
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite {output}. Choose a new output file.")
+    if bound not in (488, 496):
+        raise ValueError("Choose 496 or 488 as the bound.")
     shape = _boundary(boundary)
-    data, plan = assemble.build(shape, "auto", three=True)
-    # Cross-check the template evaluation with the physical-coordinate formulas.
-    closed.check(
-        shape.labelled,
-        assemble.schedule,
-        data,
-        mode="halves" if plan["branch"] == "halves" else "adaptive",
-        mask=plan["mask"],
-        sides=[layer["side"] for layer in plan["layers"]],
-        permutation=plan["permutation"],
-        pairs=plan["pairs"],
-    )
+    data, plan = assemble.build(shape, "auto", three=True, star=bound == 488)
+    if plan.get("star") is None:
+        # Cross-check the template evaluation with the physical-coordinate formulas.
+        # They do not cover the star block, whose mesh relies on _check alone.
+        closed.check(
+            shape.labelled,
+            assemble.schedule,
+            data,
+            mode="halves" if plan["branch"] == "halves" else "adaptive",
+            mask=plan["mask"],
+            sides=[layer["side"] for layer in plan["layers"]],
+            permutation=plan["permutation"],
+            pairs=plan["pairs"],
+        )
     report = _check(shape, data)
-    assert 0 < report.cells <= 496
+    assert 0 < report.cells <= bound
     assemble.save(data, output)  # Uses exclusive creation even if another writer won the race.
     return report

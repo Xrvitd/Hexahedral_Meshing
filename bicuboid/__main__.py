@@ -20,10 +20,19 @@ def main() -> None:
     parser.add_argument(
         "--verify", action="store_true", help="check an existing mesh without writing it"
     )
+    parser.add_argument(
+        "--bound",
+        type=int,
+        choices=(496, 488),
+        default=496,
+        help="proven cell bound of the construction, default 496. 488 usually gives thinner cells",
+    )
     args = parser.parse_args()
     try:
-        action = verify_mesh if args.verify else generate
-        report = action(args.boundary, args.mesh)
+        if args.verify:
+            report = verify_mesh(args.boundary, args.mesh)
+        else:
+            report = generate(args.boundary, args.mesh, bound=args.bound)
     except (ValueError, RuntimeError, ArithmeticError, OSError, EOFError, zlib.error) as error:
         parser.error(str(error))
     print(json.dumps(asdict(report), indent=2, allow_nan=False))
